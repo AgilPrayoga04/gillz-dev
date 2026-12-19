@@ -345,16 +345,16 @@ export const COMPLETED_PROJECTS = [
     },
     screenshots: [
       {
+        label: "Halaman Depan",
+        urlPath: "agilprayoga04.github.io/solvapos/",
+        src: "./assets/projects/solvapos-login.jpg",
+        alt: "Halaman depan SolvaPOS dengan banner editorial kedai kopi, logo SolvaPOS, dan form login frosted glass",
+      },
+      {
         label: "Layar Kasir POS",
         urlPath: "agilprayoga04.github.io/solvapos/demo.html",
         src: "./assets/projects/solvapos-pos.png",
         alt: "Antarmuka kasir SolvaPOS dengan kartu menu bergambar, stepper kuantitas, dan panel pesanan",
-      },
-      {
-        label: "Dashboard Pemilik",
-        urlPath: "agilprayoga04.github.io/solvapos/demo.html",
-        src: "./assets/projects/solvapos-dashboard.png",
-        alt: "Dashboard Pemilik SolvaPOS menampilkan omzet, estimasi laba kotor, dan stok menu real-time",
       },
     ],
     markdown: {
