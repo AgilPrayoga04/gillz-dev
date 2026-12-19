@@ -2016,6 +2016,7 @@ button,
 .browser-showcase {
   position: relative;
   z-index: 1;
+  align-self: center;
   border-radius: 16px;
   background: #080d16;
   border: 1px solid rgba(56, 189, 248, 0.24);
@@ -2086,7 +2087,7 @@ button,
 .browser-viewport {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #070a10;
 }
