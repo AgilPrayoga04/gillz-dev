@@ -62,13 +62,13 @@ export const ALBUM_ITEMS = [
   {
     id: "album-05",
     frame: "FRAME 05",
-    title: "SolvaPOS Prototype Sprint",
-    tag: "BUILDING",
-    location: "Localhost",
+    title: "SolvaPOS · Live Demo & .exe",
+    tag: "LIVE SHIPPED",
+    location: "GitHub Pages · Win",
     date: "2026",
-    image: "./assets/album/frame-05.svg",
+    image: "./assets/projects/solvapos-pos.png",
     caption:
-      "Menguji alur kasir dan sinkronisasi pengurangan stok otomatis agar ramah dipakai pegawai UMKM di layar HP.",
+      "Aplikasi kasir & inventori UMKM berbasis PHP Native + MySQL RBAC, antarmuka frosted glass, demo interaktif online, dan build desktop Windows (.exe).",
   },
   {
     id: "album-06",

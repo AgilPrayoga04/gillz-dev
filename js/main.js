@@ -159,24 +159,70 @@ function setupHeroIsometric() {
     }
   };
 
+  const nodeOrder = ["erd", "mysql", "logic", "webui"];
+  let activeIdx = 0;
+  let autoCycleTimer = null;
+  let isPaused = false;
+
+  const activateByKey = (key, resetTimer = false) => {
+    const idx = nodeOrder.indexOf(key);
+    if (idx !== -1) activeIdx = idx;
+    selectNode(key);
+    if (resetTimer) restartCycle();
+  };
+
+  const stopCycle = () => {
+    if (autoCycleTimer) {
+      clearInterval(autoCycleTimer);
+      autoCycleTimer = null;
+    }
+  };
+
+  const startCycle = () => {
+    if (prefersReducedMotion || isPaused) return;
+    stopCycle();
+    autoCycleTimer = setInterval(() => {
+      activeIdx = (activeIdx + 1) % nodeOrder.length;
+      selectNode(nodeOrder[activeIdx]);
+    }, 2800);
+  };
+
+  const restartCycle = () => {
+    stopCycle();
+    startCycle();
+  };
+
+  const stage = modules[0].closest(".iso-stage, .hero-visual, svg");
+  if (stage) {
+    stage.addEventListener("pointerenter", () => {
+      isPaused = true;
+      stopCycle();
+    });
+    stage.addEventListener("pointerleave", () => {
+      isPaused = false;
+      startCycle();
+    });
+  }
+
   modules.forEach((mod) => {
-    mod.addEventListener("click", () => selectNode(mod.dataset.isoNode));
+    mod.addEventListener("click", () => activateByKey(mod.dataset.isoNode, true));
     if (isFinePointer) {
-      mod.addEventListener("pointerenter", () => selectNode(mod.dataset.isoNode));
+      mod.addEventListener("pointerenter", () => activateByKey(mod.dataset.isoNode));
     }
     mod.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        selectNode(mod.dataset.isoNode);
+        activateByKey(mod.dataset.isoNode, true);
       }
     });
   });
 
   chips.forEach((chip) => {
-    chip.addEventListener("click", () => selectNode(chip.dataset.isoSelect));
+    chip.addEventListener("click", () => activateByKey(chip.dataset.isoSelect, true));
   });
 
-  selectNode("erd");
+  selectNode(nodeOrder[0]);
+  startCycle();
 }
 
 function renderCurrentFocus() {
