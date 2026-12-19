@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <defs>
+    <linearGradient id="g6" x1="0" y1="0" x2="800" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1f3a"/>
+      <stop offset="52%" stop-color="#0c4a6e" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#070a10"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="560" fill="url(#g6)"/>
+  <circle cx="400" cy="240" r="128" fill="#38bdf8" fill-opacity="0.18"/>
+  <circle cx="400" cy="240" r="76" fill="#7dd3fc" fill-opacity="0.28"/>
+  <path d="M0 368 Q200 318 400 356 T800 342 V560 H0 Z" fill="#070a10" fill-opacity="0.88"/>
+  <text x="78" y="438" fill="#f0f9ff" font-family="Georgia, serif" font-style="italic" font-size="44">Palembang Midnight</text>
+  <text x="78" y="476" fill="#7dd3fc" font-family="monospace" font-size="14">FRAME 06 // GANTI DENGAN FOTO MOMEN FAVORIT KAMU</text>
+</svg>

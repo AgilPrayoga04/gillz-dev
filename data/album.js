@@ -1,0 +1,84 @@
+/**
+ * ============================================================================
+ * DATA ALBUM FOTO & VISUAL ARCHIVE · gillz.dev (Agil Prayoga)
+ * ============================================================================
+ * Cara menambahkan / mengganti foto asli kamu:
+ * 1. Simpan file foto kamu (.jpg, .jpeg, .png, atau .webp) ke folder:
+ *      assets/album/
+ *    Contoh: assets/album/ngoding-malam.webp
+ * 2. Ganti nilai `image` di bawah dengan path foto tersebut:
+ *      image: "./assets/album/ngoding-malam.webp"
+ * 3. Edit `title`, `location`, `date`, `tag`, dan `caption` sesuai momen kamu.
+ * 4. Kamu bisa menambah objek baru sebanyak yang kamu mau. 3D Spiral & Grid
+ *    akan otomatis menyesuaikan!
+ * ============================================================================
+ */
+
+export const ALBUM_ITEMS = [
+  {
+    id: "album-01",
+    frame: "FRAME 01",
+    title: "Late Night System Modeling",
+    tag: "WORKSPACE",
+    location: "Palembang",
+    date: "Des 2026",
+    image: "./assets/album/frame-01.svg",
+    caption:
+      "Sketsa ERD, alur tabel MySQL, dan secangkir kopi sebelum mulai ngoding fitur inti di VS Code.",
+  },
+  {
+    id: "album-02",
+    frame: "FRAME 02",
+    title: "DN360 Palembang · Live Launch",
+    tag: "LIVE PRODUCTION",
+    location: "Talang Betutu, PLG",
+    date: "2026",
+    image: "./assets/projects/dn360-home.png",
+    caption:
+      "Tampilan antarmuka produksi asli sistem rental kamera 360° Insta360 X5 & X3 dengan booking 5 langkah dan validasi stok real-time di Palembang.",
+  },
+  {
+    id: "album-03",
+    frame: "FRAME 03",
+    title: "SolvaTechno UI Explorations",
+    tag: "@SOLVATECHNO",
+    location: "Figma Canvas",
+    date: "2026",
+    image: "./assets/album/frame-03.svg",
+    caption:
+      "Eksperimen layout gelap, tipografi editorial, dan komponen mobile-first yang dibagikan di Instagram @solvatechno.",
+  },
+  {
+    id: "album-04",
+    frame: "FRAME 04",
+    title: "Information Systems Class Notes",
+    tag: "CAMPUS LIFE",
+    location: "Palembang",
+    date: "2026",
+    image: "./assets/album/frame-04.svg",
+    caption:
+      "Diskusi analisis sistem, diagram DFD Level 0–1, dan pemodelan UML bareng teman satu angkatan Sistem Informasi.",
+  },
+  {
+    id: "album-05",
+    frame: "FRAME 05",
+    title: "SolvaPOS Prototype Sprint",
+    tag: "BUILDING",
+    location: "Localhost",
+    date: "2026",
+    image: "./assets/album/frame-05.svg",
+    caption:
+      "Menguji alur kasir dan sinkronisasi pengurangan stok otomatis agar ramah dipakai pegawai UMKM di layar HP.",
+  },
+  {
+    id: "album-06",
+    frame: "FRAME 06",
+    title: "Palembang Midnight & Creative Reset",
+    tag: "MOMENTS",
+    location: "Palembang, ID",
+    date: "2026",
+    image: "./assets/album/frame-06.svg",
+    caption:
+      "Jeda sejenak di luar layar untuk mencari inspirasi visual baru. Slot ini siap diganti dengan foto favorit kamu.",
+  },
+];

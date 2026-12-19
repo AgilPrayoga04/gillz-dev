@@ -1,0 +1,456 @@
+/**
+ * ============================================================================
+ * DATA UTAMA PORTOFOLIO · gillz.dev (Agil Prayoga)
+ * ============================================================================
+ * File ini adalah satu-satunya tempat yang perlu kamu edit untuk:
+ * 1. Menambah atau memperbarui proyek selesai (completedProjects)
+ * 2. Mengupdate progres Public Roadmap (roadmapProjects): cukup ubah
+ *    `done: false` menjadi `done: true` pada checklist, progress bar & persen
+ *    akan terhitung otomatis!
+ * 3. Memindahkan proyek roadmap ke completedProjects saat sudah rilis.
+ * 4. Memperbarui link kontak / ekosistem digital.
+ * ============================================================================
+ */
+
+export const SITE_META = {
+  brand: "gillz.dev",
+  name: "Agil Prayoga",
+  role: "Information Systems Student · System Analyst · Web Developer",
+  location: "Palembang, Indonesia",
+  statusText: "Mahasiswa Sistem Informasi · Terbuka untuk Proyek & Kolaborasi",
+  year: "2026",
+  email: "agilprayoga02@gmail.com",
+  linkedin: "https://www.linkedin.com/in/agil-prayoga/",
+  cvPath: "./assets/CV-Agil-Prayoga.pdf",
+  cvPreviewPath: "./cv.html",
+  cvReady: true, // Sudah aktif! File CV-Agil-Prayoga.pdf siap diunduh langsung.
+};
+
+/**
+ * PROFIL ABOUT & PENDIDIKAN (Tampil di section About)
+ */
+export const ABOUT_PROFILE = {
+  university: "Universitas Indo Global Mandiri Palembang",
+  major: "S1 Sistem Informasi",
+  semester: "Semester 5",
+  period: "2024 - Sekarang",
+  summaryId:
+    "Saya mahasiswa S1 Sistem Informasi semester 5 di Universitas Indo Global Mandiri Palembang. Fokus utama saya berada di irisan antara System Analysis (memetakan masalah bisnis ke DFD, ERD, dan UML) dan Web Development (membangun aplikasi PHP, MySQL, serta antarmuka modern yang ringan di HP).",
+  summaryEn:
+    "I am a 5th-semester Information Systems undergraduate at Universitas Indo Global Mandiri Palembang. My core focus sits at the intersection of System Analysis (translating business problems into DFD, ERD, and UML) and Web Development (building lightweight PHP, MySQL, and modern mobile-first web apps).",
+  highlights: [
+    {
+      labelId: "Pendidikan",
+      labelEn: "Education",
+      title: "Universitas Indo Global Mandiri Palembang",
+      subId: "S1 Sistem Informasi · Semester 5 (Aktif)",
+      subEn: "B.S. in Information Systems · Semester 5 (Active)",
+    },
+    {
+      labelId: "Fokus Keahlian",
+      labelEn: "Core Focus",
+      title: "System Analysis & Web Engineering",
+      subId: "DFD, ERD, UML, Database Design, PHP, MySQL, UI/UX Figma",
+      subEn: "DFD, ERD, UML, Database Design, PHP, MySQL, Figma UI/UX",
+    },
+    {
+      labelId: "Prinsip Kerja",
+      labelEn: "Work Ethos",
+      title: "Build in Public · Ship Real Systems",
+      subId: "Membangun solusi operasional nyata untuk UMKM & kebutuhan lokal",
+      subEn: "Shipping practical operational web systems for SMEs & local businesses",
+    },
+  ],
+  certifications: [
+    {
+      title: "ElevAIte: Dasar-dasar Keamanan AI",
+      issuer: "Digital Talent Scholarship",
+      date: "Mei 2025",
+      credentialId: "2299752990-11636",
+    },
+    {
+      title: "Etika dan Budaya Digital: Ethical Hacker For Dummies",
+      issuer: "Digital Talent Scholarship",
+      date: "Mei 2025",
+      credentialId: "22910030850-692",
+    },
+    {
+      title: "Teknologi Informasi Cloud Computing",
+      issuer: "Digital Talent Scholarship",
+      date: "Mei 2025",
+      credentialId: "2299864850-6946",
+    },
+  ],
+};
+
+/**
+ * LIVING "CURRENT FOCUS" STRIP (Tampil di bawah Hero)
+ * Edit kapan saja sesuai aktivitas & fokus bulan ini.
+ */
+export const CURRENT_FOCUS = [
+  { label: "NOW BUILDING", value: "SiBimbingan · Tracking Skripsi", accent: "live" },
+  { label: "FOCUS", value: "ERD Modeling & Clean PHP/MySQL" },
+  { label: "LIVE SHIPPED", value: "DN360 & SolvaPOS (Demo + .exe)" },
+  { label: "BASE", value: "Palembang, ID · Open Collab" },
+];
+
+/**
+ * INTERACTIVE SYSTEM PIPELINE (01 -> 04)
+ * Menggantikan layout statis; setiap klik tahap menyorot toolkit terkait
+ * dan menampilkan artefak sistem di panel inspector.
+ */
+export const PIPELINE_STEPS = [
+  {
+    id: "discovery",
+    step: "01",
+    label: "Discovery",
+    title: "Discovery & Problem Framing",
+    shortDesc: "Menggali proses operasional nyata, aktor terlibat, dan titik masalah sebelum menyentuh kode.",
+    artifactFile: "01_problem_framing.spec",
+    summary:
+      "Setiap proyek dimulai dari wawancara atau observasi alur kerja manual di lapangan, memisahkan gejala permukaan dari akar masalah agar fitur yang dibangun benar-benar terpakai.",
+    outputs: [
+      "Identifikasi aktor (Pelanggan, Admin, Pemilik) & batasan operasional",
+      "Daftar kebutuhan fungsional & aturan bisnis kritis (mis. anti-double-booking)",
+      "Prioritas MVP agar versi pertama cepat rilis dan mudah diuji",
+    ],
+    visualType: "discovery",
+    tools: ["Requirement Modeling", "DFD", "UML"],
+  },
+  {
+    id: "modeling",
+    step: "02",
+    label: "System Modeling",
+    title: "Pemodelan Sistem (DFD · ERD · UML)",
+    shortDesc: "Menerjemahkan aturan bisnis menjadi alur data dan skema relasi database yang presisi.",
+    artifactFile: "02_architecture_erd.sql",
+    summary:
+      "Pola pikir System Analyst memastikan struktur tabel ternormalisasi dengan baik, relasi Primary/Foreign Key rapi, dan tidak ada edge-case alur data yang terlewat saat proyek mulai membesar.",
+    outputs: [
+      "DFD Level 0–1 untuk memetakan arus input, proses, dan data store",
+      "ERD & normalisasi tabel MySQL lengkap dengan indeks & kunci relasi",
+      "Use Case & Activity Diagram sebagai kontrak jelas sebelum coding",
+    ],
+    visualType: "modeling",
+    tools: ["DFD", "ERD", "UML", "Database Design", "MySQL"],
+  },
+  {
+    id: "engineering",
+    step: "03",
+    label: "UI & Engineering",
+    title: "Desain UI & Web Engineering",
+    shortDesc: "Merancang antarmuka bersih di Figma lalu membangun web PHP, MySQL & JS yang ringan di HP.",
+    artifactFile: "03_build_stack.php",
+    summary:
+      "Mengubah blueprint sistem menjadi aplikasi web yang cepat dimuat di jaringan seluler, dengan validasi sisi server yang aman dan tampilan intuitif bagi pengguna non-teknis.",
+    outputs: [
+      "Wireframe & komponen mobile-first di Figma dengan hierarki baca jelas",
+      "Implementasi backend PHP + MySQL dengan validasi jadwal & transaksi",
+      "Interaktivitas ringan berbasis HTML5, CSS3 & Vanilla JavaScript",
+    ],
+    visualType: "engineering",
+    tools: ["Figma", "UI/UX Design", "PHP", "MySQL", "HTML5", "CSS3", "JavaScript"],
+  },
+  {
+    id: "ship",
+    step: "04",
+    label: "Ship & Iterate",
+    title: "Testing, Deploy & Dokumentasi",
+    shortDesc: "Menguji skenario nyata di HP/PC, rilis ke produksi, dan mendokumentasikan progres secara terbuka.",
+    artifactFile: "04_release_log.md",
+    summary:
+      "Proyek belum selesai saat kode jalan di localhost, tetapi saat sudah diuji di perangkat nyata, bisa dipakai pelanggan, dan rapi terdokumentasi di GitHub maupun showcase visual.",
+    outputs: [
+      "Pengujian alur end-to-end di layar mobile & desktop + pengecekan performa",
+      "Versi terkelola rapi dengan Git & dokumentasi teknis di GitHub",
+      "Publikasi live & rangkuman visual proyek di gillz.dev dan @solvatechno",
+    ],
+    visualType: "ship",
+    tools: ["Git", "GitHub", "VS Code", "HTML5", "JavaScript"],
+  },
+];
+
+export const ECOSYSTEM_LINKS = [
+  {
+    id: "email",
+    label: "Email",
+    handle: "agilprayoga02@gmail.com",
+    copyValue: "agilprayoga02@gmail.com",
+    url: "https://mail.google.com/mail/?view=cm&fs=1&to=agilprayoga02@gmail.com&su=Halo%20Agil%20-%20Diskusi%20Proyek",
+    badge: "DIRECT CONTACT",
+    description:
+      "Kanal utama untuk diskusi proyek web, analisis sistem, kolaborasi UMKM, maupun peluang magang IT.",
+    descriptionEn:
+      "Primary channel for web project inquiries, system analysis work, SME collaborations, or IT internship opportunities.",
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    handle: "linkedin.com/in/agil-prayoga",
+    copyValue: "https://www.linkedin.com/in/agil-prayoga/",
+    url: "https://www.linkedin.com/in/agil-prayoga/",
+    badge: "PROFESSIONAL",
+    description:
+      "Profil profesional, latar belakang pendidikan Sistem Informasi, dan koneksi karier.",
+    descriptionEn:
+      "Professional profile, Information Systems academic background, and career networking.",
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    handle: "github.com/AgilPrayoga04",
+    copyValue: "https://github.com/AgilPrayoga04",
+    url: "https://github.com/AgilPrayoga04",
+    badge: "CODE & DOCS",
+    description:
+      "Gudang source code lengkap, dokumentasi teknis, dan arsitektur diagram sistem (DFD, ERD, UML).",
+    descriptionEn:
+      "Full source code repositories, technical documentation, and system architecture diagrams (DFD, ERD, UML).",
+  },
+  {
+    id: "solvatechno",
+    label: "SolvaTechno",
+    handle: "@solvatechno",
+    copyValue: "https://instagram.com/solvatechno",
+    url: "https://instagram.com/solvatechno",
+    badge: "PROJECT SHOWCASE",
+    description:
+      "\"Projects & Experiments. Learning one project at a time.\" Showcase visual ringkas, progres belajar, dan eksperimen UI.",
+    descriptionEn:
+      "\"Projects & Experiments. Learning one project at a time.\" Visual highlights, learning logs, and UI experiments.",
+  },
+  {
+    id: "instagram",
+    label: "Instagram Personal",
+    handle: "@agiil.04",
+    copyValue: "https://instagram.com/agiil.04",
+    url: "https://instagram.com/agiil.04",
+    badge: "PERSONAL & DM",
+    description:
+      "Kanal personal untuk berdiskusi santai, bertukar ide, atau menghubungi langsung lewat DM.",
+    descriptionEn:
+      "Personal channel for casual tech discussions, sharing ideas, or reaching out via direct message.",
+  },
+  {
+    id: "dn360",
+    label: "DN360 Palembang",
+    handle: "dn360palembang.site.je",
+    copyValue: "https://dn360palembang.site.je",
+    url: "https://dn360palembang.site.je",
+    badge: "LIVE WEB",
+    description:
+      "Aplikasi web produksi aktif untuk layanan rental kamera aksi 360° Insta360 di Palembang.",
+    descriptionEn:
+      "Live production web platform for 360° Insta360 action camera rentals in Palembang.",
+  },
+];
+
+export const TOOLKIT_GROUPS = [
+  {
+    category: "System Analysis",
+    items: ["DFD", "ERD", "UML", "Database Design", "Requirement Modeling"],
+  },
+  {
+    category: "Web Development",
+    items: ["PHP", "MySQL", "HTML5", "CSS3", "JavaScript"],
+  },
+  {
+    category: "Design & Tools",
+    items: ["Figma", "UI/UX Design", "Git", "GitHub", "VS Code"],
+  },
+];
+
+/**
+ * PROYEK SELESAI (Prioritas paling atas)
+ * Semua proyek yang sudah aktif/live sebagai bukti eksekusi nyata.
+ */
+export const COMPLETED_PROJECTS = [
+  {
+    id: "dn360-palembang",
+    slug: "dn360-palembang.md",
+    type: "completed",
+    title: "DN360 Palembang",
+    subtitle: "Platform Rental Kamera Aksi 360° & Sistem Booking Real-Time",
+    year: "2026",
+    status: "Live Production",
+    sticker: "LIVE · PALEMBANG",
+    accent: "orange",
+    summary:
+      "Sistem informasi rental kamera Insta360 X5 & X3 di Palembang untuk 3 aktor (Pelanggan, Admin, Pemilik) berbasis PHP Native + MySQL InnoDB (9 entitas), anti-double-booking (SELECT FOR UPDATE), pembayaran QRIS/COD, dan laporan ACC + cetak PDF.",
+    techStack: ["PHP", "MySQL", "HTML5", "CSS3", "JavaScript", "System Analysis"],
+    highlights: [
+      "Dirancang berbasis DFD Level 0 & 9 entitas MySQL InnoDB untuk 3 aktor (Pelanggan, Admin, Pemilik)",
+      "Anti-double-booking real-time dengan row-level locking (SELECT ... FOR UPDATE) & wizard 5 langkah tanpa akun",
+      "Keamanan RBAC, proteksi CSRF, PDO prepared statements, verifikasi QRIS/COD, serta laporan ACC & cetak PDF",
+      "Pelacakan status sewa, denda keterlambatan, dan pengajuan pengembalian via kode unik (DN360-YYMMDD-XXXX)",
+      "UI Dark Bento responsif mobile-first terintegrasi WhatsApp Admin & Google Maps",
+    ],
+    links: {
+      live: "https://dn360palembang.site.je",
+      github: "https://github.com/AgilPrayoga04/dn360-rpl",
+    },
+    screenshots: [
+      {
+        label: "Katalog Utama",
+        urlPath: "dn360palembang.site.je/",
+        src: "./assets/projects/dn360-home.png",
+        alt: "Antarmuka asli katalog Insta360 X5 dan X3 pada web DN360 Palembang",
+      },
+      {
+        label: "5-Step Booking",
+        urlPath: "dn360palembang.site.je/booking.php",
+        src: "./assets/projects/dn360-booking.png",
+        alt: "Antarmuka asli wizard booking 5 langkah pada web DN360 Palembang",
+      },
+    ],
+    markdown: {
+      overview:
+        "DN360.PALEMBANG adalah layanan penyewaan kamera aksi 360° (Insta360 X5 & X3) beserta aksesoris lengkap di Palembang. Website ini dibangun agar penyewa (mulai dari motovlogger, traveler, hingga kreator lokal) dapat mengecek katalog, menghitung jadwal sewa 12/24 jam, dan melakukan reservasi langsung dari HP secara cepat.",
+      problem:
+        "Pencatatan sewa manual lewat chat rentan menyebabkan bentrok jadwal (double booking), informasi harga & kelengkapan aksesoris tidak konsisten, serta menyulitkan admin melacak status pengembalian unit dan keterlambatan.",
+      solution:
+        "Merancang alur proses dan skema relasi database (unit, paket sewa, jadwal, transaksi, dan status pengembalian) terlebih dahulu, lalu membangun web multipage PHP + MySQL yang ringan di jaringan seluler dengan antarmuka dark-mode yang langsung fokus pada konversi booking.",
+      role: "System Analyst & Full-Stack Web Developer",
+    },
+    checklist: [
+      { label: "Analisis alur bisnis rental & rumusan aturan anti-double-booking", done: true },
+      { label: "Perancangan ERD database unit, booking, jadwal, dan admin", done: true },
+      { label: "Desain antarmuka mobile-first (Katalog, Wizard 5 Langkah, Cek Status)", done: true },
+      { label: "Implementasi backend PHP & MySQL + integrasi WhatsApp & Google Maps", done: true },
+      { label: "Testing alur booking, portal admin, dan deploy produksi aktif", done: true },
+    ],
+  },
+  {
+    id: "solvapos-umkm",
+    slug: "solvapos-umkm.md",
+    type: "completed",
+    title: "SolvaPOS: Kasir & Inventori UMKM",
+    subtitle: "Aplikasi Kasir Web, PWA & Desktop Windows (.exe) untuk Kedai Lokal",
+    year: "2026",
+    status: "Live Demo · Desktop .exe",
+    sticker: "LIVE DEMO · POS",
+    accent: "amber",
+    summary:
+      "Aplikasi kasir dan inventori berbasis PHP Native + MySQL InnoDB (6 tabel) dengan RBAC Pemilik vs Kasir, transaksi atomik anti-minus (SELECT FOR UPDATE), struk thermal 58/80mm, laporan omzet + ekspor CSV, interactive demo online, serta aplikasi desktop Windows (.exe).",
+    techStack: ["PHP", "MySQL", "JavaScript", "CSS3", "PWA", "Electron", "ERD / DFD"],
+    highlights: [
+      "Pemisahan hak akses RBAC: Dashboard Pemilik (Omzet, Laba Kotor, Tren 7 Hari, Kelola Staf) vs Layar Kasir & Riwayat Shift sendiri",
+      "Pemotongan stok atomik dengan PDO Transaction + SELECT ... FOR UPDATE sekaligus pencatatan otomatis kartu mutasi stok",
+      "Antarmuka daylight frosted glass responsif dengan split-pane scroll, onboarding tour 4 langkah, Dine In / Take Away, dan struk cetak",
+      "Tersedia Interactive Demo online (GitHub Pages), Installable PWA, serta installer & portable Windows (.exe)",
+    ],
+    links: {
+      live: "https://agilprayoga04.github.io/solvapos/demo.html",
+      github: "https://github.com/AgilPrayoga04/solvapos",
+    },
+    markdown: {
+      overview:
+        "Banyak pelaku UMKM dan kedai kopi lokal masih mencatat penjualan secara manual sehingga kesulitan memantau sisa stok dan laba harian. SolvaPOS hadir sebagai aplikasi kasir ringan yang cepat dipahami pegawai baru dan siap dipakai di browser maupun sebagai aplikasi desktop Windows.",
+      problem:
+        "Selisih stok sering terjadi karena pencatatan penjualan tidak terhubung langsung dengan kartu stok, sementara pembuatan laporan harian memakan waktu di akhir jam operasional.",
+      solution:
+        "Memodelkan DFD arus kas & mutasi stok (6 tabel InnoDB), memisahkan peran Pemilik dan Kasir secara ketat di sisi server, membangun UI kasir cepat dengan foto menu asli, serta menyediakan Interactive Demo statis dan paket desktop Electron (.exe).",
+      role: "System Analyst & Full-Stack Web Developer",
+    },
+    checklist: [
+      { label: "Analisis kebutuhan UMKM & pemetaan alur transaksi (DFD Level 0–1)", done: true },
+      { label: "Perancangan ERD relasi produk, kategori, transaksi, dan mutasi stok", done: true },
+      { label: "Desain UI kasir frosted-glass responsif & onboarding tour interaktif", done: true },
+      { label: "Implementasi backend PHP/MySQL RBAC, CRUD produk, & transaksi kasir atomik", done: true },
+      { label: "Modul laporan omzet/CSV, Interactive Demo GitHub Pages, & build Windows .exe", done: true },
+    ],
+  },
+];
+
+/**
+ * FUTURE PROJECTS / PUBLIC ROADMAP ("Build in Public")
+ * Status yang didukung: "Building" | "In Design" | "Blueprint"
+ * Progress bar dihitung otomatis dari rasio checklist `done: true`.
+ */
+export const ROADMAP_PROJECTS = [
+  {
+    id: "sibimbingan-akademik",
+    slug: "sibimbingan-akademik.md",
+    type: "roadmap",
+    title: "SiBimbingan: Tracking Skripsi & Logbook",
+    subtitle: "Portal Penjadwalan Bimbingan & Riwayat Revisi Mahasiswa–Dosen",
+    year: "2026",
+    status: "In Design",
+    accent: "crimson",
+    summary:
+      "Sistem informasi akademik untuk memantau progres bab skripsi, pengajuan jadwal bimbingan, serta arsip catatan revisi dosen agar proses tugas akhir lebih terstruktur dan transparan.",
+    techStack: ["UML", "ERD", "Figma", "PHP", "MySQL"],
+    highlights: [
+      "Timeline progres per bab (Proposal, Bab I–V, Sidang) dengan status persetujuan dosen",
+      "Logbook bimbingan digital terverifikasi untuk menggantikan kartu kendali kertas",
+      "Pengajuan slot jadwal bimbingan & ringkasan catatan revisi terpusat",
+    ],
+    links: {
+      github: "https://github.com/AgilPrayoga04",
+    },
+    markdown: {
+      overview:
+        "SiBimbingan lahir dari pengamatan langsung di lingkungan kampus: koordinasi jadwal bimbingan dan catatan revisi skripsi sering tercecer di grup chat, file dokumen dengan nama tidak konsisten, serta kartu kendali fisik yang rawan hilang.",
+      problem:
+        "Mahasiswa dan dosen pembimbing kesulitan melacak versi dokumen terakhir serta riwayat revisi sebelumnya secara kronologis.",
+      solution:
+        "Menyusun Use Case, Activity Diagram, dan Class Diagram (UML) untuk 3 aktor utama (Mahasiswa, Dosen, Admin Prodi), lalu merancang UI dashboard bersih di Figma sebelum masuk fase pengembangan kode.",
+      role: "System Analyst & UI/UX Designer",
+    },
+    checklist: [
+      { label: "Identifikasi aktor, kebutuhan fungsional, & Use Case Diagram", done: true },
+      { label: "Pemodelan Activity Diagram, Sequence Diagram, & ERD", done: true },
+      { label: "Desain sistem komponen & prototype interaktif di Figma", done: false },
+      { label: "Implementasi backend PHP/MySQL & alur upload revisi", done: false },
+      { label: "Uji coba alur multi-role (Mahasiswa/Dosen) & dokumentasi", done: false },
+    ],
+  },
+  {
+    id: "kampusspace-booking",
+    slug: "kampusspace-booking.md",
+    type: "roadmap",
+    title: "KampusSpace: Peminjaman Ruang & Aset",
+    subtitle: "Sistem Reservasi Lab, Kelas & Peralatan Kampus Anti-Bentrok",
+    year: "2026",
+    status: "Blueprint",
+    accent: "zinc",
+    summary:
+      "Blueprint sistem peminjaman ruang rapat, laboratorium, dan inventaris organisasi kampus dengan kalender ketersediaan transparan serta alur persetujuan berjenjang.",
+    techStack: ["DFD", "ERD", "UML", "PHP", "MySQL", "JavaScript"],
+    highlights: [
+      "Validasi otomatis jadwal bentrok per ruangan dan rentang jam pemakaian",
+      "Alur pengajuan surat peminjaman & approval admin sarana-prasarana",
+      "Riwayat peminjaman aset untuk audit kondisi barang pasca pemakaian",
+    ],
+    links: {
+      github: "https://github.com/AgilPrayoga04",
+    },
+    markdown: {
+      overview:
+        "KampusSpace mengadaptasi pola penjadwalan anti-konflik yang sebelumnya berhasil diterapkan pada DN360 Palembang, diperluas untuk skenario multi-ruangan dan persetujuan berjenjang di lingkungan institusi pendidikan.",
+      problem:
+        "Peminjaman ruang kegiatan mahasiswa masih dilakukan lewat formulir kertas atau pengecekan manual yang sering menimbulkan jadwal ganda antar organisasi.",
+      solution:
+        "Merumuskan arsitektur sistem reservasi berbasis slot waktu dengan status approval transparan sehingga pemohon bisa mengecek jadwal kosong sebelum mengajukan permohonan.",
+      role: "System Analyst",
+    },
+    checklist: [
+      { label: "Studi kasus alur peminjaman ruangan & identifikasi bottleneck", done: true },
+      { label: "Perancangan DFD, ERD penjadwalan multi-aset, & state persetujuan", done: false },
+      { label: "Eksplorasi antarmuka kalender jadwal mobile-friendly di Figma", done: false },
+      { label: "Pengembangan MVP web reservasi & panel approval", done: false },
+      { label: "Evaluasi usability & publikasi studi kasus lengkap", done: false },
+    ],
+  },
+];
+
+export const COLLAB_SLOT = {
+  id: "your-next-project",
+  badge: "OPEN SLOT · COLLAB",
+  title: "Your Next Project",
+  subtitle: "Punya ide web, sistem untuk UMKM, atau butuh partner analisis sistem?",
+  description:
+    "Slot ini terbuka untuk kolaborasi proyek nyata bersama teman, organisasi, UMKM lokal, atau studi kasus konsep (Unsolicited Concept Case Study) yang menantang untuk dimodelkan dari nol hingga live.",
+  ctaLabel: "Diskusikan Ide Proyek",
+  tags: ["UMKM Web App", "System Modeling", "Landing Page", "Concept Study"],
+};

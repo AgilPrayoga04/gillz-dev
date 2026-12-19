@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <defs>
+    <radialGradient id="g5" cx="25%" cy="78%" r="74%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.38"/>
+      <stop offset="52%" stop-color="#0c2842" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#070a10"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="560" fill="url(#g5)"/>
+  <rect x="96" y="88" width="608" height="360" rx="22" fill="#0b1320" fill-opacity="0.9" stroke="#38bdf8" stroke-opacity="0.36"/>
+  <text x="132" y="144" fill="#7dd3fc" font-family="monospace" font-size="14">BUILDING IN PUBLIC // 60%</text>
+  <text x="132" y="206" fill="#f0f9ff" font-family="sans-serif" font-size="42" font-weight="700">SolvaPOS UMKM</text>
+  <rect x="132" y="242" width="536" height="12" rx="6" fill="#1e293b"/>
+  <rect x="132" y="242" width="322" height="12" rx="6" fill="#38bdf8"/>
+  <rect x="132" y="286" width="164" height="114" rx="14" fill="#0f1a2c" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="152" y="328" fill="#f0f9ff" font-family="monospace" font-size="14">KASIR CEPAT</text>
+  <text x="152" y="362" fill="#94a3b8" font-family="monospace" font-size="12">Struk Digital</text>
+  <rect x="318" y="286" width="164" height="114" rx="14" fill="#0f1a2c" stroke="#38bdf8" stroke-opacity="0.3"/>
+  <text x="338" y="328" fill="#7dd3fc" font-family="monospace" font-size="14">STOK SYNC</text>
+  <text x="338" y="362" fill="#94a3b8" font-family="monospace" font-size="12">Auto Potong</text>
+  <rect x="504" y="286" width="164" height="114" rx="14" fill="#0f1a2c" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="524" y="328" fill="#86efac" font-family="monospace" font-size="14">OMZET LIVE</text>
+  <text x="524" y="362" fill="#94a3b8" font-family="monospace" font-size="12">Rekap Harian</text>
+</svg>

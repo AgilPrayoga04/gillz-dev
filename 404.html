@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070a10" />
+  <title>404 | gillz.dev</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <style>
+    .not-found-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1.25rem;
+      position: relative;
+      z-index: 1;
+    }
+    .not-found-card {
+      width: min(540px, 100%);
+      padding: clamp(1.75rem, 4vw, 2.6rem);
+      border-radius: 24px;
+      background: rgba(11, 17, 28, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+    .nf-code {
+      font-family: var(--font-mono);
+      font-size: clamp(3.4rem, 10vw, 5.2rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--orange);
+      margin: 0.4rem 0 0.8rem;
+      letter-spacing: -0.04em;
+    }
+    .nf-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+    .nf-desc {
+      margin: 0.7rem 0 1.65rem;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-atmosphere" aria-hidden="true">
+    <div class="bg-dots"></div>
+    <div class="bg-grain"></div>
+    <div class="bg-orb bg-orb--maroon"></div>
+    <div class="bg-orb bg-orb--orange"></div>
+  </div>
+
+  <main class="not-found-wrap">
+    <div class="not-found-card">
+      <span class="retro-sticker">ROUTE NOT FOUND</span>
+      <p class="nf-code">404</p>
+      <h1 class="nf-title">Halaman tidak <em class="serif-accent">ditemukan</em>.</h1>
+      <p class="nf-desc">
+        Alamat yang kamu tuju belum tersedia atau sudah dipindahkan. Kembali ke beranda <strong>gillz.dev</strong> untuk melihat proyek, roadmap, dan album 3D.
+      </p>
+      <a href="./" class="btn btn-primary">
+        <span>Kembali ke gillz.dev</span>
+        <span class="btn-icon-box" aria-hidden="true">←</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

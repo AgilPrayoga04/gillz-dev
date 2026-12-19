@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <defs>
+    <radialGradient id="g2" cx="24%" cy="24%" r="74%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.48"/>
+      <stop offset="52%" stop-color="#0b1f3a" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#070a10"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="560" fill="url(#g2)"/>
+  <circle cx="560" cy="240" r="170" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.5"/>
+  <circle cx="560" cy="240" r="118" stroke="#f0f9ff" stroke-opacity="0.22" stroke-dasharray="8 8"/>
+  <circle cx="560" cy="240" r="62" fill="#0c1829" stroke="#38bdf8" stroke-width="2.5"/>
+  <circle cx="560" cy="240" r="22" fill="#38bdf8"/>
+  <rect x="74" y="90" width="210" height="36" rx="8" fill="#f0f9ff"/>
+  <text x="92" y="114" fill="#08203e" font-family="monospace" font-size="14" font-weight="bold">LIVE · DN360 PLG</text>
+  <text x="74" y="210" fill="#ffffff" font-family="sans-serif" font-size="52" font-weight="700">360° Action</text>
+  <text x="74" y="268" fill="#bae6fd" font-family="Georgia, serif" font-style="italic" font-size="54">Rental System</text>
+  <text x="74" y="330" fill="#cbd5e1" font-family="monospace" font-size="16">INSTA360 X5 &amp; X3 · ANTI DOUBLE BOOKING</text>
+  <rect x="74" y="370" width="286" height="62" rx="14" fill="#0c1322" fill-opacity="0.9" stroke="#38bdf8" stroke-opacity="0.35"/>
+  <text x="98" y="407" fill="#7dd3fc" font-family="monospace" font-size="15">dn360palembang.site.je ↗</text>
+</svg>

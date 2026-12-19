@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070a10" />
+  <title>gillz.dev | Agil Prayoga · System Analyst & Web Developer</title>
+  <meta
+    name="description"
+    content="Portofolio personal Agil Prayoga (gillz.dev). Mahasiswa Sistem Informasi, System Analyst (DFD, ERD, UML), dan Web Developer (PHP, MySQL, JavaScript). Studi kasus proyek selesai, Public Roadmap, dan Visual Album 3D."
+  />
+  <meta property="og:title" content="gillz.dev | Agil Prayoga · System Analyst & Web Developer" />
+  <meta
+    property="og:description"
+    content="Modeled in Systems, Built in Code. Portofolio proyek web selesai, analisis sistem, Public Roadmap, dan Visual Album oleh Agil Prayoga."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gillz04.pages.dev/" />
+  <meta property="og:image" content="https://gillz04.pages.dev/assets/og-image.png?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://gillz04.pages.dev/assets/og-image.png?v=2" />
+  <link rel="canonical" href="https://gillz04.pages.dev/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif (Italic), JetBrains Mono, Silkscreen -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Full-page Animated Atmospheric Wallpaper (Drifting Topographic Streams + Constellation Dots + Grain) -->
+  <div class="bg-atmosphere" aria-hidden="true">
+    <svg class="bg-topo-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Base Contour Lines (gently drifting) -->
+      <g class="topo-drift-a" stroke="#ffffff" stroke-opacity="0.052" stroke-width="1">
+        <path d="M-120 210 C180 120, 420 290, 740 210 C1040 135, 1240 260, 1560 175" />
+        <path d="M-120 255 C200 170, 440 340, 760 255 C1060 175, 1260 305, 1560 220" />
+        <path d="M-120 305 C220 225, 460 390, 780 305 C1080 225, 1280 355, 1560 270" />
+        <path d="M-120 640 C210 545, 490 730, 820 620 C1100 525, 1290 660, 1560 580" />
+        <path d="M-120 695 C230 605, 510 785, 840 675 C1120 585, 1310 715, 1560 635" />
+      </g>
+
+      <!-- Glowing Energy Streams gliding along Topographic Curves -->
+      <g class="topo-drift-a" fill="none" stroke-linecap="round">
+        <path
+          class="topo-stream topo-stream--warm"
+          d="M-120 210 C180 120, 420 290, 740 210 C1040 135, 1240 260, 1560 175"
+          stroke="#38bdf8"
+          stroke-opacity="0.34"
+          stroke-width="1.35"
+        />
+        <path
+          class="topo-stream topo-stream--soft"
+          d="M-120 305 C220 225, 460 390, 780 305 C1080 225, 1280 355, 1560 270"
+          stroke="#f0f9ff"
+          stroke-opacity="0.18"
+          stroke-width="1.15"
+        />
+        <path
+          class="topo-stream topo-stream--reverse"
+          d="M-120 640 C210 545, 490 730, 820 620 C1100 525, 1290 660, 1560 580"
+          stroke="#7dd3fc"
+          stroke-opacity="0.28"
+          stroke-width="1.25"
+        />
+      </g>
+
+      <!-- Gently Breathing Orbital Contour Rings -->
+      <g class="topo-drift-b" stroke="#ffffff" stroke-width="1">
+        <ellipse cx="1140" cy="240" rx="340" ry="170" transform="rotate(-14 1140 240)" stroke-opacity="0.045" />
+        <ellipse cx="1140" cy="240" rx="250" ry="120" transform="rotate(-14 1140 240)" stroke-opacity="0.036" stroke-dasharray="6 10" />
+        <ellipse cx="220" cy="720" rx="380" ry="185" transform="rotate(12 220 720)" stroke-opacity="0.042" />
+        <ellipse cx="220" cy="720" rx="270" ry="130" transform="rotate(12 220 720)" stroke-opacity="0.032" stroke-dasharray="5 12" />
+      </g>
+    </svg>
+    <div class="bg-dots"></div>
+    <div class="bg-grain"></div>
+    <div class="bg-cursor-glow" id="cursorGlow"></div>
+    <div class="bg-orb bg-orb--maroon"></div>
+    <div class="bg-orb bg-orb--orange"></div>
+    <div class="bg-orb bg-orb--lower"></div>
+  </div>
+
+  <!-- Floating Pill Navigation -->
+  <header class="site-header" id="siteHeader">
+    <nav class="floating-nav" aria-label="Navigasi Utama">
+      <a href="#home" class="nav-brand" aria-label="gillz.dev Beranda">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">gillz<span class="brand-accent">.dev</span></span>
+      </a>
+
+      <ul class="nav-links" id="desktopNavLinks">
+        <li><a href="#home" class="nav-link is-active" data-nav="home" data-i18n="navHome">Home</a></li>
+        <li><a href="#about" class="nav-link" data-nav="about" data-i18n="navAbout">About</a></li>
+        <li><a href="#pipeline" class="nav-link" data-nav="pipeline" data-i18n="navPipeline">Pipeline</a></li>
+        <li><a href="#projects" class="nav-link" data-nav="projects" data-i18n="navProjects">Projects</a></li>
+        <li><a href="#roadmap" class="nav-link" data-nav="roadmap" data-i18n="navRoadmap">Roadmap</a></li>
+        <li><a href="#album" class="nav-link" data-nav="album" data-i18n="navAlbum">Album</a></li>
+        <li><a href="#contact" class="nav-link" data-nav="contact" data-i18n="navContact">Contact</a></li>
+      </ul>
+
+      <div class="nav-right-controls">
+        <div class="lang-switch" role="group" aria-label="Pilih bahasa">
+          <button type="button" class="lang-btn is-active" data-lang-btn="id" aria-pressed="true">ID</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button
+          type="button"
+          class="mobile-menu-pill"
+          id="mobileMenuBtn"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Buka menu navigasi"
+        >
+          <span>menu</span>
+          <span class="pill-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Floating Drawer / Modal (pacomepertant-inspired clean card) -->
+  <div class="mobile-drawer-backdrop" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-card" role="dialog" aria-modal="true" aria-label="Menu Navigasi">
+      <div class="mobile-drawer-top">
+        <span class="drawer-brand">gillz.dev <span class="mono-muted">/ nav</span></span>
+        <button type="button" class="drawer-close-pill" id="mobileCloseBtn" aria-label="Tutup menu">
+          close <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <nav class="mobile-drawer-nav" aria-label="Menu Mobile">
+        <a href="#home" class="drawer-link" data-drawer-link>
+          <span class="drawer-index">01</span>
+          <span class="drawer-label" data-i18n="navHome">Home</span>
+        </a>
+        <a href="#about" class="drawer-link" data-drawer-link>
+          <span class="drawer-index">02</span>
+          <span class="drawer-label" data-i18n="navAbout">About &amp; Education</span>
+        </a>
+        <a href="#pipeline" class="drawer-link" data-drawer-link>
+          <span class="drawer-index">03</span>
+          <span class="drawer-label">System Pipeline</span>
+        </a>
+        <a href="#projects" class="drawer-link" data-drawer-link>
+          <span class="drawer-index">04</span>
+          <span class="drawer-label" data-i18n="navProjects">Projects</span>
+        </a>
+        <a href="#roadmap" class="drawer-link" data-drawer-link>
+          <span class="drawer-index">05</span>
+          <span class="drawer-label">Public Roadmap</span>
+        </a>
+        <a href="#album" class="drawer-link" data-drawer-link>
+          <span class="drawer-index">06</span>
+          <span class="drawer-label">Visual Album 3D</span>
+        </a>
+        <a href="#contact" class="drawer-link" data-drawer-link>
+          <span class="drawer-index">07</span>
+          <span class="drawer-label" data-i18n="navContact">Contact</span>
+        </a>
+      </nav>
+
+      <div class="mobile-drawer-footer">
+        <p class="drawer-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          UIGM Palembang · S1 Sistem Informasi
+        </p>
+        <div class="drawer-quick-links">
+          <a href="https://www.linkedin.com/in/agil-prayoga/" target="_blank" rel="noopener noreferrer" data-icon-prefix="linkedin">LinkedIn ↗</a>
+          <a href="https://github.com/AgilPrayoga04" target="_blank" rel="noopener noreferrer" data-icon-prefix="github">GitHub ↗</a>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=agilprayoga02@gmail.com&su=Halo%20Agil%20-%20Diskusi%20Proyek" target="_blank" rel="noopener noreferrer" data-icon-prefix="mail">Email</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ====================================================================
+         SECTION 1: ORIGINAL HERO · "SYSTEM SPEC DOSSIER" + 3D CHIPSET
+         ==================================================================== -->
+    <section class="hero section" id="home">
+      <div class="container">
+        <div class="hero-dossier-bar reveal">
+          <span class="dossier-code">DOSSIER // GILLZ.DEV</span>
+          <span class="retro-sticker">SYS.ANALYST × WEB DEV</span>
+          <span class="dossier-loc">
+            <span class="status-dot" aria-hidden="true"></span>
+            PALEMBANG, ID · OPEN FOR COLLAB
+          </span>
+        </div>
+
+        <div class="hero-grid hero-grid--dossier">
+          <div class="hero-content">
+            <h1 class="hero-title reveal" style="--delay: 70ms;">
+              <span class="text-bright">Agil Prayoga.</span><br />
+              Modeled in <em class="serif-accent">Systems</em>,<br />
+              Built in <em class="serif-accent">Code</em>.
+            </h1>
+
+            <p class="hero-description reveal" style="--delay: 130ms;" data-i18n-html="heroDesc">
+              Mahasiswa Sistem Informasi, <strong>System Analyst</strong> (DFD, ERD, UML), dan
+              <strong>Web Developer</strong> (PHP, MySQL, JS) yang merancang alur sistem terstruktur lalu mengeksekusinya jadi web ringan dan siap pakai.
+            </p>
+
+            <div class="hero-actions reveal" style="--delay: 190ms;">
+              <a href="#projects" class="btn btn-primary">
+                <span data-i18n="heroCtaPrimary">Lihat Proyek</span>
+                <span class="btn-icon-box" aria-hidden="true">↓</span>
+              </a>
+              <a href="#album" class="btn btn-secondary">
+                <span data-i18n="heroCtaSecondary">Album 3D</span>
+                <span aria-hidden="true">✦</span>
+              </a>
+            </div>
+
+            <div class="hero-meta-bar reveal" style="--delay: 250ms;">
+              <span class="mono-muted" data-i18n="heroEcoLabel">EKOSISTEM</span>
+              <div class="hero-quick-links" aria-label="Tautan Cepat">
+                <a
+                  href="https://www.linkedin.com/in/agil-prayoga/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="quick-link"
+                  data-icon-prefix="linkedin"
+                >
+                  <span>LinkedIn</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <a
+                  href="https://github.com/AgilPrayoga04"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="quick-link"
+                  data-icon-prefix="github"
+                >
+                  <span>GitHub</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <a
+                  href="https://instagram.com/solvatechno"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="quick-link"
+                  data-icon-prefix="instagram"
+                >
+                  <span>@solvatechno</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <a
+                  href="https://dn360palembang.site.je"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="quick-link quick-link--live"
+                  data-icon-prefix="camera360"
+                >
+                  <span>dn360</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Isometric Silicon Chipset Sculpture (GILLZ-SI // System Processor) -->
+          <div class="hero-iso-wrap reveal" style="--delay: 140ms;">
+            <div class="iso-stage" id="isoStage">
+              <svg
+                class="iso-svg"
+                viewBox="0 0 600 450"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Ilustrasi 3D isometrik Silicon Chipset gillz.dev dengan 4 chiplet interaktif: ERD Core, MySQL Storage, PHP ALU, dan Web UI Die"
+              >
+                <defs>
+                  <radialGradient id="isoWarmHalo" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28" />
+                    <stop offset="62%" stop-color="#38bdf8" stop-opacity="0.07" />
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="chipSubstrateTop" x1="120" y1="106" x2="480" y2="342" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0d1421" stop-opacity="0.96" />
+                    <stop offset="100%" stop-color="#09090c" stop-opacity="0.98" />
+                  </linearGradient>
+                  <linearGradient id="chipInterposerTop" x1="160" y1="124" x2="440" y2="312" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#101929" stop-opacity="0.96" />
+                    <stop offset="100%" stop-color="#0d0c10" stop-opacity="0.98" />
+                  </linearGradient>
+                  <filter id="isoOrangeGlow" x="-40%" y="-40%" width="180%" height="180%">
+                    <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#38bdf8" flood-opacity="0.32" />
+                  </filter>
+                </defs>
+
+                <!-- Floating Reflection Outline beneath Chipset -->
+                <path
+                  d="M300 142 L504 260 L300 378 L96 260 Z"
+                  stroke="#ffffff"
+                  stroke-opacity="0.06"
+                  stroke-width="1"
+                  stroke-linejoin="round"
+                />
+
+                <!-- 24 RADIATING ISOMETRIC CHIPSET PINS / METALLIC LEADS (6 per edge) -->
+                <g class="chip-pins" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.15" stroke-linecap="round">
+                  <!-- Top-Right edge (outward up-right +26, -15) -->
+                  <path d="M337 127 L363 112" /><circle cx="365" cy="111" r="1.8" fill="#ffffff" fill-opacity="0.28" stroke="none" />
+                  <path d="M363 142 L389 127" /><circle cx="391" cy="126" r="1.8" fill="#ffffff" fill-opacity="0.28" stroke="none" />
+                  <path d="M389 157 L419 140" class="chip-pin-hot" /><circle cx="421" cy="139" r="2.2" fill="#38bdf8" fill-opacity="0.85" stroke="none" />
+                  <path d="M415 172 L441 157" /><circle cx="443" cy="156" r="1.8" fill="#ffffff" fill-opacity="0.28" stroke="none" />
+                  <path d="M441 187 L467 172" /><circle cx="469" cy="171" r="1.8" fill="#ffffff" fill-opacity="0.28" stroke="none" />
+                  <path d="M467 202 L493 187" /><circle cx="495" cy="186" r="1.8" fill="#ffffff" fill-opacity="0.28" stroke="none" />
+
+                  <!-- Top-Left edge (outward up-left -26, -15) -->
+                  <path d="M263 127 L237 112" /><circle cx="235" cy="111" r="1.8" fill="#ffffff" fill-opacity="0.28" stroke="none" />
+                  <path d="M237 142 L211 127" /><circle cx="209" cy="126" r="1.8" fill="#ffffff" fill-opacity="0.28" stroke="none" />
+                  <path d="M211 157 L181 140" class="chip-pin-hot" /><circle cx="179" cy="139" r="2.2" fill="#38bdf8" fill-opacity="0.85" stroke="none" />
+                  <path d="M185 172 L159 157" /><circle cx="157" cy="156" r="1.8" fill="#ffffff" fill-opacity="0.28" stroke="none" />
+                  <path d="M159 187 L133 172" /><circle cx="131" cy="171" r="1.8" fill="#ffffff" fill-opacity="0.28" stroke="none" />
+                  <path d="M133 202 L107 187" /><circle cx="105" cy="186" r="1.8" fill="#ffffff" fill-opacity="0.28" stroke="none" />
+
+                  <!-- Bottom-Left edge (outward down-left -26, +15 from bevel) -->
+                  <path d="M133 255 L107 270" /><circle cx="105" cy="271" r="1.8" fill="#ffffff" fill-opacity="0.32" stroke="none" />
+                  <path d="M159 270 L133 285" /><circle cx="131" cy="286" r="1.8" fill="#ffffff" fill-opacity="0.32" stroke="none" />
+                  <path d="M185 285 L155 302" class="chip-pin-hot" /><circle cx="153" cy="303" r="2.2" fill="#38bdf8" fill-opacity="0.85" stroke="none" />
+                  <path d="M211 300 L185 315" /><circle cx="183" cy="316" r="1.8" fill="#ffffff" fill-opacity="0.32" stroke="none" />
+                  <path d="M237 315 L211 330" /><circle cx="209" cy="331" r="1.8" fill="#ffffff" fill-opacity="0.32" stroke="none" />
+                  <path d="M263 330 L237 345" /><circle cx="235" cy="346" r="1.8" fill="#ffffff" fill-opacity="0.32" stroke="none" />
+
+                  <!-- Bottom-Right edge (outward down-right +26, +15 from bevel) -->
+                  <path d="M467 255 L493 270" /><circle cx="495" cy="271" r="1.8" fill="#ffffff" fill-opacity="0.32" stroke="none" />
+                  <path d="M441 270 L467 285" /><circle cx="469" cy="286" r="1.8" fill="#ffffff" fill-opacity="0.32" stroke="none" />
+                  <path d="M415 285 L445 302" class="chip-pin-hot" /><circle cx="447" cy="303" r="2.2" fill="#38bdf8" fill-opacity="0.85" stroke="none" />
+                  <path d="M389 300 L415 315" /><circle cx="417" cy="316" r="1.8" fill="#ffffff" fill-opacity="0.32" stroke="none" />
+                  <path d="M363 315 L389 330" /><circle cx="391" cy="331" r="1.8" fill="#ffffff" fill-opacity="0.32" stroke="none" />
+                  <path d="M337 330 L363 345" /><circle cx="365" cy="346" r="1.8" fill="#ffffff" fill-opacity="0.32" stroke="none" />
+                </g>
+
+                <!-- SQUARE PCB SUBSTRATE BASE (Extruded 16px 3D Silicon Package) -->
+                <g class="iso-slab">
+                  <!-- Front-left PCB thickness -->
+                  <path d="M96 224 L300 342 L300 358 L96 240 Z" fill="#0d0d11" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.15" stroke-linejoin="round" />
+                  <!-- Front-right PCB thickness -->
+                  <path d="M300 342 L504 224 L504 240 L300 358 Z" fill="#08080b" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.15" stroke-linejoin="round" />
+                  <!-- Top square PCB surface -->
+                  <path d="M300 106 L504 224 L300 342 L96 224 Z" fill="url(#chipSubstrateTop)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.25" stroke-linejoin="round" />
+
+                  <!-- Pin-1 Orientation Triangle (Signature Flagship CPU Marker) -->
+                  <path d="M114 224 L128 216 L128 232 Z" fill="#38bdf8" fill-opacity="0.82" />
+
+                  <!-- Raised Silicon Interposer Platform (Stepped 2nd Layer) -->
+                  <path d="M140 218 L300 310 L300 319 L140 227 Z" fill="#0a111c" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" stroke-linejoin="round" />
+                  <path d="M300 310 L460 218 L460 227 L300 319 Z" fill="#070c14" stroke="#ffffff" stroke-opacity="0.13" stroke-width="1" stroke-linejoin="round" />
+                  <path d="M300 126 L460 218 L300 310 L140 218 Z" fill="url(#chipInterposerTop)" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.1" stroke-linejoin="round" />
+
+                  <!-- Central Cross Interconnect Bus (Animated Signal Traces between 4 Chiplets) -->
+                  <g class="iso-traces">
+                    <path class="flow-line" d="M210 166 L390 270" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.15" stroke-dasharray="5 5" />
+                    <path class="flow-line flow-line--b" d="M390 166 L210 270" stroke="#38bdf8" stroke-opacity="0.52" stroke-width="1.25" stroke-dasharray="6 5" />
+                    <!-- Central glowing micro-via core -->
+                    <polygon points="300,208 316,218 300,228 284,218" fill="#0c1524" stroke="#38bdf8" stroke-opacity="0.72" stroke-width="1.1" />
+                    <circle cx="300" cy="218" r="2.6" fill="#38bdf8" />
+                  </g>
+                </g>
+
+                <!-- Warm Glow Pool moving under active chiplet -->
+                <ellipse cx="300" cy="176" rx="72" ry="38" fill="url(#isoWarmHalo)" class="iso-glow-pool" id="isoGlowPool" />
+
+                <!-- CHIPLET 1 (TOP): CORE ERD ENGINE DIE (Default Lifted & Glowing Orange!) -->
+                <g class="iso-module is-active" data-iso-node="erd" tabindex="0" role="button" aria-label="Chiplet 3D Core ERD Engine">
+                  <path class="iso-footprint" d="M300 140 L356 172 L300 204 L244 172 Z" />
+                  <g class="iso-body">
+                    <path class="iso-side" d="M244 172 L300 204 L300 222 L244 190 Z" />
+                    <path class="iso-side-alt" d="M300 204 L356 172 L356 190 L300 222 Z" />
+                    <path class="iso-top" d="M300 140 L356 172 L300 204 L244 172 Z" />
+                    <!-- Etched ERD silicon wafer pattern -->
+                    <path class="iso-detail" d="M300 154 L331 172 L300 190 L269 172 Z" />
+                    <path class="iso-detail" d="M284 163 L316 181 M316 163 L284 181" />
+                    <circle cx="300" cy="172" r="3" class="iso-dot" />
+                  </g>
+                </g>
+
+                <!-- CHIPLET 2 (RIGHT): WEB UI / DN360 RENDER DIE -->
+                <g class="iso-module" data-iso-node="webui" tabindex="0" role="button" aria-label="Chiplet 3D DN360 Web UI">
+                  <path class="iso-footprint" d="M378 185 L434 217 L378 249 L322 217 Z" />
+                  <g class="iso-body">
+                    <path class="iso-side" d="M322 217 L378 249 L378 265 L322 233 Z" />
+                    <path class="iso-side-alt" d="M378 249 L434 217 L434 233 L378 265 Z" />
+                    <path class="iso-top" d="M378 185 L434 217 L378 249 L322 217 Z" />
+                    <!-- Etched viewport layout bars -->
+                    <path class="iso-detail" d="M362 203 L406 228" />
+                    <path class="iso-detail" d="M350 214 L384 233 L370 241 L336 222 Z" />
+                    <circle cx="378" cy="197" r="2.2" class="iso-dot" />
+                  </g>
+                </g>
+
+                <!-- CHIPLET 3 (LEFT): MYSQL HBM STORAGE STACK DIE (2-Tier Stacked Silicon) -->
+                <g class="iso-module" data-iso-node="mysql" tabindex="0" role="button" aria-label="Chiplet 3D MySQL Storage Stack">
+                  <path class="iso-footprint" d="M222 185 L278 217 L222 249 L166 217 Z" />
+                  <g class="iso-body">
+                    <!-- Lower memory wafer tier -->
+                    <path class="iso-side" d="M166 217 L222 249 L222 259 L166 227 Z" />
+                    <path class="iso-side-alt" d="M222 249 L278 217 L278 227 L222 259 Z" />
+                    <path class="iso-top" d="M222 185 L278 217 L222 249 L166 217 Z" />
+                    <!-- Upper stacked HBM wafer tier -->
+                    <path class="iso-side" d="M174 205 L222 233 L222 243 L174 215 Z" />
+                    <path class="iso-side-alt" d="M222 233 L270 205 L270 215 L222 243 Z" />
+                    <path class="iso-top" d="M222 177 L270 205 L222 233 L174 205 Z" />
+                    <ellipse class="iso-detail" cx="222" cy="205" rx="22" ry="11" />
+                    <circle cx="222" cy="205" r="2.4" class="iso-dot" />
+                  </g>
+                </g>
+
+                <!-- CHIPLET 4 (FRONT): PHP & LOGIC ALU DIE (2x2 Micro-Core Die Matrix) -->
+                <g class="iso-module" data-iso-node="logic" tabindex="0" role="button" aria-label="Chiplet 3D PHP Logic ALU">
+                  <path class="iso-footprint" d="M300 230 L356 262 L300 294 L244 262 Z" />
+                  <g class="iso-body">
+                    <path class="iso-side" d="M244 262 L300 294 L300 310 L244 278 Z" />
+                    <path class="iso-side-alt" d="M300 294 L356 262 L356 278 L300 310 Z" />
+                    <path class="iso-top" d="M300 230 L356 262 L300 294 L244 262 Z" />
+                    <!-- 4 Quad-Core Logic Sub-Cells etched on die -->
+                    <path class="iso-detail" d="M300 239 L321 251 L300 263 L279 251 Z" />
+                    <path class="iso-detail" d="M324 253 L345 265 L324 277 L303 265 Z" />
+                    <path class="iso-detail" d="M276 253 L297 265 L276 277 L255 265 Z" />
+                    <path class="iso-detail" d="M300 267 L321 279 L300 291 L279 279 Z" />
+                  </g>
+                </g>
+
+                <!-- Chipset Serial Silkscreen Engraving -->
+                <text x="242" y="388" fill="#ffffff" fill-opacity="0.28" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.4">GILLZ-SI // SYS-CORE 2026</text>
+
+                <!-- Floating Isometric Callout Pill -->
+                <g class="iso-callout" id="isoCallout" transform="translate(318, 78)">
+                  <rect x="0" y="0" width="144" height="27" rx="13.5" fill="#0c1524" stroke="#38bdf8" stroke-opacity="0.62" stroke-width="1.1" />
+                  <circle cx="14" cy="13.5" r="3" fill="#38bdf8" />
+                  <text id="isoCalloutText" x="25" y="17" fill="#f0f9ff" font-family="JetBrains Mono, monospace" font-size="9.5">erd_core.die</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Interactive Chiplet Selector & Readout Pill -->
+            <div class="iso-hud">
+              <div class="iso-chips" role="tablist" aria-label="Pilih chiplet 3D arsitektur sistem">
+                <button type="button" class="iso-chip is-active" data-iso-select="erd">01 ERD Core</button>
+                <button type="button" class="iso-chip" data-iso-select="mysql">02 MySQL Stack</button>
+                <button type="button" class="iso-chip" data-iso-select="logic">03 PHP ALU</button>
+                <button type="button" class="iso-chip" data-iso-select="webui">04 Web UI Die</button>
+              </div>
+              <p class="iso-readout" id="isoReadout" aria-live="polite">
+                <strong>Core ERD Silicon Die:</strong> Pemodelan entitas, DFD &amp; relasi kunci sebelum menulis kode.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Living "Current Focus" Editorial Strip -->
+        <div class="focus-strip reveal" style="--delay: 280ms;" id="currentFocusStrip" aria-label="Fokus saat ini">
+          <!-- Populated from CURRENT_FOCUS in data/projects.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 1.5: ABOUT, EDUCATION & CV SLOT
+         ==================================================================== -->
+    <section class="about section" id="about">
+      <div class="container">
+        <div class="about-shell reveal">
+          <div class="about-top">
+            <div class="about-intro">
+              <span class="section-eyebrow">
+                <svg class="sparkle-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" />
+                </svg>
+                <span data-i18n="aboutEyebrow">TENTANG SAYA &amp; PENDIDIKAN</span>
+              </span>
+              <h2 class="section-title" data-i18n-html="aboutTitle">
+                Berpikir sebagai <em class="serif-accent">System Analyst</em>, mengeksekusi sebagai <em class="serif-accent">Builder</em>.
+              </h2>
+              <p class="section-lead" id="aboutSummaryText"></p>
+            </div>
+
+            <div class="about-actions-card">
+              <div class="about-edu-head">
+                <img class="about-avatar" src="./assets/avatar-github.jpg" alt="Avatar GitHub gillz.dev" loading="lazy" />
+                <div>
+                  <span class="retro-sticker" data-i18n="aboutBadge">SEMESTER 5 · UIGM</span>
+                  <p class="about-edu-campus">Universitas Indo Global Mandiri Palembang</p>
+                  <p class="about-edu-major">S1 Sistem Informasi · 2024 - Sekarang</p>
+                </div>
+              </div>
+
+              <div class="about-action-row">
+                <button type="button" class="btn-case btn-cv" id="downloadCvBtn" data-icon-prefix="download">
+                  <span data-i18n="aboutCvBtn">Download CV (PDF)</span>
+                </button>
+                <a href="./cv.html" target="_blank" rel="noopener noreferrer" class="btn-cv-preview" data-icon-suffix="external">
+                  <span>Preview CV</span>
+                </a>
+                <div class="micro-bar">
+                  <button type="button" class="micro-btn" data-copy-btn="agilprayoga02@gmail.com" data-icon-prefix="copy">
+                    Copy Email
+                  </button>
+                  <span class="micro-sep" aria-hidden="true">•</span>
+                  <a href="https://www.linkedin.com/in/agil-prayoga/" target="_blank" rel="noopener noreferrer" class="micro-btn" data-icon-suffix="external">
+                    LinkedIn
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-cards" id="aboutCards">
+            <!-- Populated from ABOUT_PROFILE in data/projects.js -->
+          </div>
+
+          <div class="about-certs-block">
+            <div class="about-certs-head">
+              <span class="toolkit-label" style="margin:0;">E-SERTIFIKAT &amp; KREDENSIAL · DIGITAL TALENT SCHOLARSHIP</span>
+              <span class="mono-muted">03 Verified</span>
+            </div>
+            <div class="about-certs-grid" id="aboutCerts">
+              <!-- Populated from ABOUT_PROFILE.certifications in data/projects.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: INTERACTIVE SYSTEM PIPELINE (Original Approach Section)
+         ==================================================================== -->
+    <section class="pipeline section" id="pipeline">
+      <div class="container">
+        <div class="pipeline-header reveal">
+          <div>
+            <span class="section-eyebrow">
+              <svg class="sparkle-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" />
+              </svg>
+              <span data-i18n="pipelineEyebrow">MODELED IN SYSTEMS, BUILT IN CODE</span>
+            </span>
+            <h2 class="section-title" data-i18n-html="pipelineTitle">
+              Alur kerja dari <em class="serif-accent">analisis</em> ke <em class="serif-accent">eksekusi</em>.
+            </h2>
+          </div>
+          <p class="pipeline-header-note" data-i18n-html="pipelineNote">
+            Klik tahap <strong>01-04</strong> untuk melihat artefak yang dihasilkan sekaligus menyorot tools terkait di bawah.
+          </p>
+        </div>
+
+        <div class="pipeline-workbench reveal">
+          <!-- Left: 4 Interactive Pipeline Nodes -->
+          <div class="pipeline-rail" id="pipelineRail" role="tablist" aria-label="Tahapan System Pipeline">
+            <!-- Populated by js/main.js -->
+          </div>
+
+          <!-- Right: Live Blueprint Artifact Inspector -->
+          <div class="pipeline-inspector" id="pipelineInspector" aria-live="polite">
+            <!-- Populated by js/main.js -->
+          </div>
+        </div>
+
+        <!-- Synchronized Core Toolkit Strip -->
+        <div class="toolkit-strip reveal" id="toolkitStrip" aria-label="Keahlian dan Tools Utama"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: PROJECTS & PUBLIC ROADMAP (Crisp Cards • List)
+         ==================================================================== -->
+    <section class="work section" id="projects">
+      <div class="container">
+        <div class="work-header reveal">
+          <div class="work-header-left">
+            <span class="section-eyebrow">
+              <svg class="sparkle-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" />
+              </svg>
+              <span data-i18n="workEyebrow">LIVING PORTFOLIO</span>
+            </span>
+            <h2 class="section-title" data-i18n-html="workTitle">
+              Proyek Selesai &amp; <em class="serif-accent">Public Roadmap</em>
+            </h2>
+          </div>
+
+          <!-- Clean Cards • List Switcher (pacomepertant.com inspired) -->
+          <div class="view-switcher" role="group" aria-label="Ganti tampilan proyek">
+            <button
+              type="button"
+              class="view-btn is-active"
+              id="viewCardsBtn"
+              data-view="cards"
+              data-icon-prefix="cards"
+              aria-pressed="true"
+            >
+              Cards
+            </button>
+            <span class="view-dot" aria-hidden="true">•</span>
+            <button
+              type="button"
+              class="view-btn"
+              id="viewListBtn"
+              data-view="list"
+              data-icon-prefix="list"
+              aria-pressed="false"
+            >
+              List
+            </button>
+          </div>
+        </div>
+
+        <!-- 3A. COMPLETED PROJECTS (Prioritas Paling Atas) -->
+        <div class="work-group">
+          <div class="work-group-head reveal">
+            <div class="group-title-wrap">
+              <h3 class="group-title" data-i18n="completedTitle">Completed Projects</h3>
+              <span class="group-count" id="completedCount">01</span>
+            </div>
+            <p class="group-note" data-i18n="completedNote">Proyek aktif yang sudah dibangun dan berjalan di produksi.</p>
+          </div>
+
+          <div class="projects-container view-cards" id="completedContainer"></div>
+        </div>
+
+        <!-- 3B. FUTURE PROJECTS / PUBLIC ROADMAP -->
+        <div class="work-group work-group--roadmap" id="roadmap">
+          <div class="work-group-head work-group-head--roadmap reveal">
+            <div class="group-title-wrap">
+              <h3 class="group-title">Future Projects <span class="mono-muted">/ Public Roadmap</span></h3>
+              <span class="group-count" id="roadmapCount">03</span>
+            </div>
+
+            <div class="roadmap-filters" role="group" aria-label="Filter status roadmap" id="roadmapFilters">
+              <button type="button" class="filter-chip is-active" data-filter="all" data-i18n="filterAll">Semua</button>
+              <button type="button" class="filter-chip" data-filter="Building">Building</button>
+              <button type="button" class="filter-chip" data-filter="In Design">In Design</button>
+              <button type="button" class="filter-chip" data-filter="Blueprint">Blueprint</button>
+            </div>
+          </div>
+
+          <p class="roadmap-intro reveal" data-i18n-html="roadmapNote">
+            Bukan sekadar label <em>"Coming Soon"</em>. Setiap kartu di bawah adalah rencana proyek nyata yang sedang dimodelkan dan dibangun bertahap. Klik kartu mana pun untuk membuka dokumen <code>.md</code> berisi rumusan masalah, tech stack, dan checklist progresnya.
+          </p>
+
+          <div class="projects-container view-cards" id="roadmapContainer"></div>
+
+          <!-- 3C. COLLABORATION SLOT ("Your Next Project") -->
+          <div class="collab-wrapper reveal" id="collabContainer"></div>
+        </div>
+
+        <!-- Floating Hover Preview Card for List Mode (Desktop only) -->
+        <div class="list-hover-preview" id="listHoverPreview" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: VISUAL ALBUM & MOMENTS (Interactive 3D Spiral • Grid + Lightbox)
+         ==================================================================== -->
+    <section class="album section" id="album">
+      <div class="container">
+        <div class="work-header reveal">
+          <div class="work-header-left">
+            <span class="section-eyebrow">
+              <svg class="sparkle-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" />
+              </svg>
+              <span data-i18n="albumEyebrow">VISUAL ARCHIVE · 3D INTERACTIVE</span>
+            </span>
+            <h2 class="section-title" data-i18n-html="albumTitle">
+              Album Foto &amp; <em class="serif-accent">Momen Proses</em>
+            </h2>
+            <p class="section-lead" data-i18n-html="albumLead">
+              Kumpulan potongan visual di balik layar, mulai dari sketsa sistem, proyek lapangan, hingga eksperimen <code>@solvatechno</code>. Geser spiral 3D di bawah atau klik foto untuk membuka Lightbox.
+            </p>
+          </div>
+
+          <!-- Album View Switcher: Spiral • Grid -->
+          <div class="view-switcher" role="group" aria-label="Ganti tampilan album foto">
+            <button
+              type="button"
+              class="view-btn is-active"
+              id="albumSpiralBtn"
+              data-album-view="spiral"
+              data-icon-prefix="spiral"
+              aria-pressed="true"
+            >
+              Spiral
+            </button>
+            <span class="view-dot" aria-hidden="true">•</span>
+            <button
+              type="button"
+              class="view-btn"
+              id="albumGridBtn"
+              data-album-view="grid"
+              data-icon-prefix="cards"
+              aria-pressed="false"
+            >
+              Grid
+            </button>
+          </div>
+        </div>
+
+        <!-- 4A. 3D SPIRAL GALLERY MODE -->
+        <div class="spiral-showcase reveal" id="albumSpiralWrap">
+          <div
+            class="spiral-stage"
+            id="spiralStage"
+            tabindex="0"
+            aria-label="Album Foto 3D Spiral Interaktif. Geser kiri atau kanan untuk memutar foto."
+          >
+            <div class="spiral-ambient-ring" aria-hidden="true"></div>
+            <div class="spiral-orbit" id="spiralOrbit">
+              <!-- Populated from data/album.js -->
+            </div>
+          </div>
+
+          <div class="spiral-hud">
+            <div class="spiral-hud-info" id="spiralHudInfo">
+              <!-- Active photo metadata & caption -->
+            </div>
+
+            <div class="spiral-hud-controls">
+              <div class="spiral-nav-btns">
+                <button type="button" class="spiral-ctrl-btn" id="spiralPrevBtn" aria-label="Foto sebelumnya">‹</button>
+                <button type="button" class="spiral-ctrl-btn spiral-ctrl-btn--text" id="spiralAutoBtn" aria-pressed="true" title="Toggle auto-orbit">Auto: ON</button>
+                <button type="button" class="spiral-ctrl-btn" id="spiralNextBtn" aria-label="Foto berikutnya">›</button>
+              </div>
+              <button type="button" class="btn-case" id="spiralOpenActiveBtn">
+                <span data-i18n="albumFullBtn">Lihat Foto Penuh</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="spiral-footer-bar">
+            <div class="spiral-dots" id="spiralDots" role="tablist" aria-label="Pilih foto di spiral"></div>
+            <span class="spiral-hint" data-i18n-html="albumHint">↔ Drag / geser untuk memutar album 3D · Ganti foto di <code>assets/album/</code> &amp; <code>data/album.js</code></span>
+          </div>
+        </div>
+
+        <!-- 4B. EDITORIAL PHOTO GRID MODE -->
+        <div class="album-grid is-hidden" id="albumGridWrap">
+          <!-- Populated from data/album.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: MINIMALIST SPLIT 2-COLUMN CONTACT & DIRECTORY
+         ==================================================================== -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="contact-split reveal">
+          <!-- Left: Editorial CTA + One-Click Email Pill + Live Palembang Time -->
+          <div class="contact-left">
+            <span class="section-eyebrow">
+              <svg class="sparkle-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" />
+              </svg>
+              <span data-i18n="contactEyebrow">TERHUBUNG &amp; KOLABORASI</span>
+            </span>
+
+            <h2 class="contact-title" data-i18n-html="contactTitle">
+              Punya ide sistem atau <em class="serif-accent">proyek web</em>?
+            </h2>
+
+            <p class="contact-lead" data-i18n="contactLead">
+              Terbuka untuk proyek web UMKM, analisis sistem, kolaborasi kampus, dan peluang magang IT.
+            </p>
+
+            <!-- Direct Email Pill Bar (emilkowal.ski / Linear inspired) -->
+            <div class="email-pill-bar">
+              <div class="email-pill-main">
+                <span class="email-pill-icon" data-icon-slot="mail"></span>
+                <span class="email-pill-addr">agilprayoga02@gmail.com</span>
+              </div>
+              <div class="email-pill-actions">
+                <button
+                  type="button"
+                  class="email-act-btn"
+                  data-copy-btn="agilprayoga02@gmail.com"
+                  data-icon-prefix="copy"
+                >
+                  Copy
+                </button>
+                <a
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=agilprayoga02@gmail.com&su=Halo%20Agil%20-%20Diskusi%20Proyek"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="email-act-btn email-act-btn--primary"
+                  data-icon-suffix="external"
+                >
+                  Send
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-live-meta">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Palembang, ID</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span id="palembangClock" class="mono-time">--:-- WIB</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span data-i18n="contactAvail">Open for Projects</span>
+            </div>
+          </div>
+
+          <!-- Right: Precision Link Directory (Zero Box Clutter) -->
+          <div class="contact-right">
+            <div class="directory-head">
+              <span class="toolkit-label" style="margin:0;" data-i18n="dirLabel">EKOSISTEM &amp; TAUTAN</span>
+              <span class="mono-muted">gillz.dev / links</span>
+            </div>
+            <div class="contact-directory" id="contactDirectory"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>© <span id="footerYear">2026</span> Agil Prayoga · <strong>gillz.dev</strong></span>
+      </div>
+      <div class="footer-right">
+        <span>Modeled in Systems, Built in Code</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span>Palembang, ID</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       MODAL 1: MARKDOWN-STYLE PROJECT DETAIL MODAL
+       ==================================================================== -->
+  <div class="md-modal-backdrop" id="projectModal" aria-hidden="true">
+    <div
+      class="md-modal-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div class="md-window-bar">
+        <div class="md-file-meta">
+          <span class="md-file-dot" aria-hidden="true"></span>
+          <span class="md-filename" id="modalFilename">project.md</span>
+          <span class="md-status-pill" id="modalStatusBadge">Status</span>
+        </div>
+        <button type="button" class="md-close-btn" id="modalCloseBtn" aria-label="Tutup detail proyek">
+          <span class="mono-key">ESC</span>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="md-modal-body" id="modalBody"></div>
+      <div class="md-modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL 2: PHOTO ALBUM LIGHTBOX MODAL
+       ==================================================================== -->
+  <div class="md-modal-backdrop lightbox-backdrop" id="albumLightbox" aria-hidden="true">
+    <div class="lightbox-sheet" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+      <div class="md-window-bar">
+        <div class="md-file-meta">
+          <span class="md-file-dot" aria-hidden="true"></span>
+          <span class="md-filename" id="lightboxFrame">FRAME 01</span>
+          <span class="status-badge status-badge--building" id="lightboxTag">TAG</span>
+        </div>
+        <button type="button" class="md-close-btn" id="lightboxCloseBtn" aria-label="Tutup foto">
+          <span class="mono-key">ESC</span>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="lightbox-media">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+
+      <div class="lightbox-info">
+        <div class="lightbox-meta-row">
+          <h3 id="lightboxTitle">Judul Foto</h3>
+          <span class="mono-muted" id="lightboxMeta">Palembang · 2026</span>
+        </div>
+        <p id="lightboxCaption"></p>
+        <div class="lightbox-nav-row">
+          <button type="button" class="spiral-ctrl-btn" id="lightboxPrevBtn" aria-label="Foto sebelumnya">‹ Prev</button>
+          <span class="mono-muted" id="lightboxCounter">01 / 06</span>
+          <button type="button" class="spiral-ctrl-btn" id="lightboxNextBtn" aria-label="Foto berikutnya">Next ›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback for Copy Action -->
+  <div class="copy-toast" id="copyToast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="copyToastText">Tautan berhasil disalin</span>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

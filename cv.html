@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV | Agil Prayoga · System Analyst & Web Developer</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --cyan: #0284c7;
+      --cyan-soft: #e0f2fe;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --paper: #ffffff;
+      --bg: #070a10;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Screen-only Action Toolbar */
+    .cv-toolbar {
+      width: min(210mm, 100%);
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(13, 21, 36, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #f0f9ff;
+      font-size: 13px;
+    }
+
+    .cv-toolbar a,
+    .cv-toolbar button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 0;
+    }
+
+    .btn-back {
+      background: rgba(255, 255, 255, 0.07);
+      color: #e2e8f0;
+    }
+
+    .btn-print {
+      background: #38bdf8;
+      color: #070a10;
+    }
+
+    /* A4 Sheet */
+    .cv-sheet {
+      width: 210mm;
+      min-height: 296mm;
+      margin: 0 auto;
+      background: var(--paper);
+      border-radius: 10px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Accent Header */
+    .cv-header {
+      background: linear-gradient(135deg, #071326 0%, #0b1f3a 62%, #0e355c 100%);
+      color: #f8fafc;
+      padding: 24px 30px 22px;
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 18px;
+      align-items: center;
+      border-bottom: 3px solid #38bdf8;
+    }
+
+    .cv-avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 16px;
+      object-fit: cover;
+      object-position: 50% 16%;
+      border: 2px solid rgba(56, 189, 248, 0.78);
+      background: #e6edf5;
+      display: block;
+    }
+
+    .cv-name {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .cv-role {
+      margin: 4px 0 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #7dd3fc;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .cv-contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 14px;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .cv-contact-row a {
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+
+    /* Body Layout */
+    .cv-body {
+      padding: 22px 30px 24px;
+      display: grid;
+      grid-template-columns: 1.72fr 0.96fr;
+      gap: 24px;
+      flex: 1;
+    }
+
+    .cv-section {
+      margin-bottom: 16px;
+    }
+
+    .cv-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-heading {
+      margin: 0 0 9px;
+      padding-bottom: 5px;
+      border-bottom: 1.5px solid var(--border);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cv-summary {
+      margin: 0;
+      font-size: 11.4px;
+      line-height: 1.6;
+      color: #334155;
+    }
+
+    .cv-item {
+      margin-bottom: 12px;
+    }
+
+    .cv-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-item-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cv-item-title {
+      margin: 0;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .cv-item-date {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .cv-item-sub {
+      margin: 2px 0 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--cyan);
+    }
+
+    .cv-item-sub a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    .cv-bullets {
+      margin: 0;
+      padding-left: 15px;
+      font-size: 11px;
+      line-height: 1.54;
+      color: #334155;
+    }
+
+    .cv-bullets li {
+      margin-bottom: 4px;
+    }
+
+    .cv-bullets strong {
+      color: var(--ink);
+    }
+
+    /* Sidebar Cards */
+    .cv-sidebar {
+      border-left: 1px solid var(--border);
+      padding-left: 20px;
+    }
+
+    .edu-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .edu-box h4 {
+      margin: 0 0 3px;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .edu-box p {
+      margin: 0;
+      font-size: 10.6px;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .edu-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--cyan-soft);
+      color: #0369a1;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+    }
+
+    .skill-group {
+      margin-bottom: 10px;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-group-title {
+      display: block;
+      font-size: 10.2px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .skill-tag {
+      padding: 2.5px 7px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      border: 1px solid #dbe4ee;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9.6px;
+      color: #1e293b;
+    }
+
+    .mini-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 10.8px;
+      color: #334155;
+      line-height: 1.65;
+    }
+
+    .mini-list strong {
+      color: var(--navy);
+    }
+
+    .cert-mini-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .cert-mini-item {
+      padding: 6.5px 8.5px;
+      border-radius: 7px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .cert-mini-item strong {
+      display: block;
+      font-size: 10.1px;
+      color: var(--navy);
+      line-height: 1.28;
+    }
+
+    .cert-mini-item span {
+      display: block;
+      margin-top: 2px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 8.6px;
+      color: var(--muted);
+    }
+
+    .cv-footer {
+      padding: 10px 30px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+
+    @media screen and (max-width: 840px) {
+      .cv-sheet {
+        width: 100%;
+        min-height: auto;
+      }
+      .cv-body {
+        grid-template-columns: 1fr;
+      }
+      .cv-sidebar {
+        border-left: 0;
+        border-top: 1px solid var(--border);
+        padding-left: 0;
+        padding-top: 16px;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .cv-toolbar {
+        display: none !important;
+      }
+      .cv-sheet {
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .cv-body {
+        grid-template-columns: 1.72fr 0.96fr !important;
+      }
+      .cv-sidebar {
+        border-left: 1px solid var(--border) !important;
+        border-top: 0 !important;
+        padding-left: 20px !important;
+        padding-top: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-toolbar">
+    <a href="./" class="btn-back">← Kembali ke gillz.dev</a>
+    <div style="display:flex;gap:8px;">
+      <a href="./assets/CV-Agil-Prayoga.pdf" download class="btn-back">Unduh File PDF</a>
+      <button type="button" class="btn-print" onclick="window.print()">Cetak / Print A4</button>
+    </div>
+  </div>
+
+  <article class="cv-sheet">
+    <!-- HEADER -->
+    <header class="cv-header">
+      <img class="cv-avatar" src="./assets/cv-photo-agil.jpg" alt="Foto Profil Agil Prayoga" />
+      <div>
+        <h1 class="cv-name">Agil Prayoga</h1>
+        <p class="cv-role">Information Systems Student · System Analyst · Web Developer</p>
+        <div class="cv-contact-row">
+          <span>Palembang, Indonesia</span>
+          <span>·</span>
+          <a href="mailto:agilprayoga02@gmail.com">agilprayoga02@gmail.com</a>
+          <span>·</span>
+          <a href="https://www.linkedin.com/in/agil-prayoga/">linkedin.com/in/agil-prayoga</a>
+          <span>·</span>
+          <a href="https://github.com/AgilPrayoga04">github.com/AgilPrayoga04</a>
+          <span>·</span>
+          <a href="https://dn360palembang.site.je">dn360palembang.site.je</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- BODY -->
+    <div class="cv-body">
+      <!-- LEFT MAIN COLUMN -->
+      <main>
+        <section class="cv-section">
+          <h2 class="cv-heading">Profil Ringkas <span>Summary</span></h2>
+          <p class="cv-summary">
+            Mahasiswa S1 Sistem Informasi Semester 5 di Universitas Indo Global Mandiri Palembang dengan keahlian di bidang <strong>System Analysis</strong> (DFD, ERD, UML, perancangan database relasional) dan <strong>Full-Stack Web Development</strong> (PHP Native, MySQL PDO, HTML5, CSS3, JavaScript, Figma). Terbiasa memetakan masalah operasional bisnis menjadi arsitektur sistem yang rapi, aman, dan langsung berjalan di produksi untuk pengguna nyata.
+          </p>
+        </section>
+
+        <section class="cv-section">
+          <h2 class="cv-heading">Proyek Produksi <span>Shipped Work</span></h2>
+
+          <div class="cv-item">
+            <div class="cv-item-head">
+              <h3 class="cv-item-title">DN360 Palembang · Sistem Informasi Rental Kamera 360°</h3>
+              <span class="cv-item-date">2026 · Live</span>
+            </div>
+            <p class="cv-item-sub">
+              System Analyst &amp; Full-Stack Web Developer ·
+              <a href="https://dn360palembang.site.je">dn360palembang.site.je</a> ·
+              <a href="https://github.com/AgilPrayoga04/dn360-rpl">github.com/AgilPrayoga04/dn360-rpl</a>
+            </p>
+            <ul class="cv-bullets">
+              <li>Merancang arsitektur sistem untuk <strong>3 aktor (Pelanggan, Admin, Pemilik)</strong> menggunakan DFD Level 0 dan skema <strong>9 entitas MySQL InnoDB</strong> yang ternormalisasi.</li>
+              <li>Membangun mekanisme <strong>anti-double-booking</strong> real-time menggunakan row-level transaction locking (<code>SELECT ... FOR UPDATE</code>), kalkulasi jam pengembalian, serta perhitungan denda otomatis.</li>
+              <li>Mengembangkan backend <strong>PHP Native + MySQL (PDO prepared statements)</strong> dilengkapi autentikasi RBAC, proteksi CSRF, wizard booking 5 langkah tanpa akun, verifikasi pembayaran QRIS/COD, pelacakan kode <code>DN360-YYMMDD-XXXX</code>, serta fitur Laporan ACC &amp; Cetak PDF.</li>
+              <li>Mendesain antarmuka <em>mobile-first</em> bergaya Dark Bento yang ringan diakses lewat jaringan seluler serta terintegrasi langsung dengan WhatsApp Admin dan Google Maps.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h2 class="cv-heading">Proyek Aktif &amp; Blueprint Sistem <span>Public Roadmap</span></h2>
+
+          <div class="cv-item">
+            <div class="cv-item-head">
+              <h3 class="cv-item-title">SolvaPOS · Sistem Kasir &amp; Inventori UMKM</h3>
+              <span class="cv-item-date">2026 · Building</span>
+            </div>
+            <ul class="cv-bullets">
+              <li>Menyusun DFD arus kas/mutasi stok dan ERD relasi produk-transaksi untuk membantu UMKM mencatat penjualan, memotong stok otomatis, dan mencetak rekap omzet harian.</li>
+            </ul>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-item-head">
+              <h3 class="cv-item-title">SiBimbingan · Portal Tracking Skripsi &amp; Logbook Akademik</h3>
+              <span class="cv-item-date">2026 · In Design</span>
+            </div>
+            <ul class="cv-bullets">
+              <li>Memodelkan Use Case, Activity Diagram, dan ERD untuk digitalisasi penjadwalan bimbingan, logbook terverifikasi, dan riwayat revisi per bab antara mahasiswa dan dosen pembimbing.</li>
+            </ul>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-item-head">
+              <h3 class="cv-item-title">KampusSpace · Sistem Reservasi Ruang &amp; Aset Kampus</h3>
+              <span class="cv-item-date">2026 · Blueprint</span>
+            </div>
+            <ul class="cv-bullets">
+              <li>Merumuskan arsitektur reservasi ruang laboratorium dan inventaris kampus dengan deteksi konflik slot waktu dan alur persetujuan berjenjang.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h2 class="cv-heading">Inisiatif &amp; Showcase <span>Digital Brand</span></h2>
+          <div class="cv-item">
+            <div class="cv-item-head">
+              <h3 class="cv-item-title">SolvaTechno (@solvatechno) &amp; Portofolio gillz.dev</h3>
+              <span class="cv-item-date">2025 - Sekarang</span>
+            </div>
+            <p class="cv-summary">
+              Membangun ekosistem dokumentasi terbuka (<em>Build in Public</em>) yang menggabungkan kode sumber di GitHub, studi kasus teknis di <strong>gillz.dev</strong>, dan showcase visual eksperimen UI/UX di Instagram <strong>@solvatechno</strong>.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <!-- RIGHT SIDEBAR -->
+      <aside class="cv-sidebar">
+        <section class="cv-section">
+          <h2 class="cv-heading">Pendidikan</h2>
+          <div class="edu-box">
+            <h4>Universitas Indo Global Mandiri Palembang</h4>
+            <p>S1 Sistem Informasi<br />2024 - Sekarang</p>
+            <span class="edu-badge">Mahasiswa Aktif · Semester 5</span>
+            <p style="margin-top:8px;">
+              Fokus mata kuliah: Analisis &amp; Perancangan Sistem Informasi, Basis Data Relasional, Rekayasa Perangkat Lunak, Pemrograman Web.
+            </p>
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h2 class="cv-heading">Keahlian Teknis</h2>
+
+          <div class="skill-group">
+            <span class="skill-group-title">System Analysis</span>
+            <div class="skill-tags">
+              <span class="skill-tag">DFD</span>
+              <span class="skill-tag">ERD</span>
+              <span class="skill-tag">UML</span>
+              <span class="skill-tag">Database 3NF</span>
+              <span class="skill-tag">Req. Modeling</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <span class="skill-group-title">Web Development</span>
+            <div class="skill-tags">
+              <span class="skill-tag">PHP Native</span>
+              <span class="skill-tag">MySQL InnoDB</span>
+              <span class="skill-tag">PDO</span>
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">CSS3</span>
+              <span class="skill-tag">JavaScript</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <span class="skill-group-title">Security &amp; Engineering</span>
+            <div class="skill-tags">
+              <span class="skill-tag">RBAC</span>
+              <span class="skill-tag">CSRF</span>
+              <span class="skill-tag">Row Locking</span>
+              <span class="skill-tag">Mobile-First</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <span class="skill-group-title">Design &amp; Tools</span>
+            <div class="skill-tags">
+              <span class="skill-tag">Figma</span>
+              <span class="skill-tag">UI/UX</span>
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">GitHub</span>
+              <span class="skill-tag">VS Code</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h2 class="cv-heading">E-Sertifikat</h2>
+          <ul class="cert-mini-list">
+            <li class="cert-mini-item">
+              <strong>ElevAIte: Dasar-dasar Keamanan AI</strong>
+              <span>Digital Talent Scholarship · Mei 2025 · ID 2299752990-11636</span>
+            </li>
+            <li class="cert-mini-item">
+              <strong>Etika &amp; Budaya Digital: Ethical Hacker For Dummies</strong>
+              <span>Digital Talent Scholarship · Mei 2025 · ID 22910030850-692</span>
+            </li>
+            <li class="cert-mini-item">
+              <strong>Teknologi Informasi Cloud Computing</strong>
+              <span>Digital Talent Scholarship · Mei 2025 · ID 2299864850-6946</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="cv-section">
+          <h2 class="cv-heading">Bahasa</h2>
+          <ul class="mini-list">
+            <li><strong>Indonesia:</strong> Native / Profesional</li>
+            <li><strong>English:</strong> Technical Reading &amp; Docs</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="cv-footer">
+      <span>gillz.dev · Modeled in Systems, Built in Code</span>
+      <span>Palembang, Indonesia · 2026</span>
+    </footer>
+  </article>
+</body>
+</html>
