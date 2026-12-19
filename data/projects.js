@@ -343,6 +343,20 @@ export const COMPLETED_PROJECTS = [
       live: "https://agilprayoga04.github.io/solvapos/demo.html",
       github: "https://github.com/AgilPrayoga04/solvapos",
     },
+    screenshots: [
+      {
+        label: "Layar Kasir POS",
+        urlPath: "agilprayoga04.github.io/solvapos/demo.html",
+        src: "./assets/projects/solvapos-pos.png",
+        alt: "Antarmuka kasir SolvaPOS dengan kartu menu bergambar, stepper kuantitas, dan panel pesanan",
+      },
+      {
+        label: "Dashboard Pemilik",
+        urlPath: "agilprayoga04.github.io/solvapos/demo.html",
+        src: "./assets/projects/solvapos-dashboard.png",
+        alt: "Dashboard Pemilik SolvaPOS menampilkan omzet, estimasi laba kotor, dan stok menu real-time",
+      },
+    ],
     markdown: {
       overview:
         "Banyak pelaku UMKM dan kedai kopi lokal masih mencatat penjualan secara manual sehingga kesulitan memantau sisa stok dan laba harian. SolvaPOS hadir sebagai aplikasi kasir ringan yang cepat dipahami pegawai baru dan siap dipakai di browser maupun sebagai aplikasi desktop Windows.",
