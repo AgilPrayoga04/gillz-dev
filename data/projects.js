@@ -90,9 +90,9 @@ export const ABOUT_PROFILE = {
  * Edit kapan saja sesuai aktivitas & fokus bulan ini.
  */
 export const CURRENT_FOCUS = [
-  { label: "NOW BUILDING", value: "SiBimbingan · Laravel System", accent: "live" },
+  { label: "NEWLY SHIPPED", value: "SiBimbingan · Laravel 11 + API", accent: "live" },
   { label: "FOCUS", value: "Backend Laravel, REST API & MySQL" },
-  { label: "LIVE SHIPPED", value: "DN360 & SolvaPOS (Demo + .exe)" },
+  { label: "LIVE SHIPPED", value: "DN360, SolvaPOS & SiBimbingan" },
   { label: "BASE", value: "Palembang, ID · Open for Internship" },
 ];
 
@@ -446,6 +446,58 @@ export const COMPLETED_PROJECTS = [
       { label: "Modul laporan omzet/CSV, Interactive Demo GitHub Pages, & build Windows .exe", done: true },
     ],
   },
+  {
+    id: "sibimbingan-akademik",
+    slug: "sibimbingan-akademik.md",
+    type: "completed",
+    title: "SiBimbingan: Portal Skripsi & Logbook",
+    subtitle: "Sistem Tracking Bimbingan Skripsi 3-Role + REST API v1 Berbasis Laravel 11",
+    year: "2026",
+    status: "Shipped · Laravel 11",
+    sticker: "LARAVEL 11 · API",
+    accent: "cyan",
+    summary:
+      "Portal akademik modernisasi bimbingan skripsi berbasis Laravel 11 dan 6 entitas relasional (3NF) dengan RBAC 3 aktor (Mahasiswa, Dosen Pembimbing, Admin Prodi), grafik progres 3-ring SVG, cetak Kartu Kendali A4 PDF, serta REST API Bearer Token & Playground interaktif.",
+    techStack: ["Laravel", "PHP", "MySQL", "REST API", "UML", "ERD"],
+    highlights: [
+      "Arsitektur 6 entitas relasional (3NF) dengan kalkulasi persentase progres 7 tahap bab otomatis (Proposal sampai Sidang)",
+      "RBAC 3 aktor penuh: Mahasiswa (ajukan bab, jadwal, logbook, cetak A4), Dosen (ACC/revisi berversi, paraf digital), dan Admin Prodi (monitoring & CRUD plotting)",
+      "REST API /api/v1 dengan autentikasi Bearer Token (SHA-256), halaman Playground /api-docs interaktif, dan Postman collection siap uji",
+    ],
+    links: {
+      github: "https://github.com/AgilPrayoga04/sibimbingan",
+    },
+    screenshots: [
+      {
+        label: "Dashboard Mahasiswa",
+        urlPath: "sibimbingan · /dashboard",
+        src: "./assets/projects/sibimbingan-dashboard.png",
+        alt: "Antarmuka dashboard Mahasiswa SiBimbingan dengan sidebar meluncur, kartu progres 43%, dan grafik cincin 3-ring SVG",
+      },
+      {
+        label: "REST API Playground",
+        urlPath: "sibimbingan · /api-docs",
+        src: "./assets/projects/sibimbingan-api.png",
+        alt: "Halaman REST API Playground /api-docs SiBimbingan dengan live JSON response console dan Bearer Token",
+      },
+    ],
+    markdown: {
+      overview:
+        "SiBimbingan adalah studi kasus modernisasi sistem tracking bimbingan skripsi yang dirancang untuk menggantikan pencatatan manual dan alur SIAKAD tradisional yang terpecah menjadi satu dashboard terpadu yang responsif di desktop maupun HP.",
+      problem:
+        "Koordinasi jadwal bimbingan, arsip catatan revisi per bab, dan kartu kendali fisik sering tercecer di grup chat sehingga mahasiswa dan dosen kesulitan memantau progres secara kronologis.",
+      solution:
+        "Memodelkan 6 tabel relasional 3NF (users, theses, thesis_chapters, guidance_schedules, guidance_logs, revisions) di Laravel 11 dengan middleware RBAC 3 role, pratinjau naskah A4, cetak Kartu Kendali PDF, serta REST API /api/v1 ber-token Bearer.",
+      role: "System Analyst & Full-Stack Laravel Developer",
+    },
+    checklist: [
+      { label: "Identifikasi aktor, kebutuhan fungsional, & pemodelan ERD 6 entitas (3NF)", done: true },
+      { label: "Setup Laravel 11, Migrations, Eloquent Models & Seeder 3 role (7 mahasiswa, 3 dosen)", done: true },
+      { label: "Implementasi Dashboard Multi-Role responsif, sliding navigation & cetak Kartu Kendali A4", done: true },
+      { label: "Pengembangan REST API /api/v1 (Bearer Token), Playground /api-docs & Postman collection", done: true },
+      { label: "Pengujian E2E seluruh alur desktop & mobile + dokumentasi GitHub README", done: true },
+    ],
+  },
 ];
 
 /**
@@ -454,43 +506,6 @@ export const COMPLETED_PROJECTS = [
  * Progress bar dihitung otomatis dari rasio checklist `done: true`.
  */
 export const ROADMAP_PROJECTS = [
-  {
-    id: "sibimbingan-akademik",
-    slug: "sibimbingan-akademik.md",
-    type: "roadmap",
-    title: "SiBimbingan: Tracking Skripsi & Logbook",
-    subtitle: "Portal Penjadwalan Bimbingan & Riwayat Revisi Mahasiswa–Dosen",
-    year: "2026",
-    status: "Building",
-    accent: "crimson",
-    summary:
-      "Sistem informasi akademik berbasis Laravel untuk memantau progres bab skripsi, pengajuan jadwal bimbingan, serta arsip catatan revisi dosen agar proses tugas akhir lebih terstruktur dan transparan.",
-    techStack: ["Laravel", "PHP", "MySQL", "REST API", "UML", "ERD"],
-    highlights: [
-      "Timeline progres per bab (Proposal, Bab I-V, Sidang) dengan status persetujuan dosen & autentikasi multi-role",
-      "Logbook bimbingan digital terverifikasi & export rekap PDF untuk menggantikan kartu kendali kertas",
-      "Pengajuan slot jadwal bimbingan, arsip catatan revisi terpusat, serta REST API endpoint teruji",
-    ],
-    links: {
-      github: "https://github.com/AgilPrayoga04",
-    },
-    markdown: {
-      overview:
-        "SiBimbingan lahir dari pengamatan langsung di lingkungan kampus: koordinasi jadwal bimbingan dan catatan revisi skripsi sering tercecer di grup chat, file dokumen dengan nama tidak konsisten, serta kartu kendali fisik yang rawan hilang.",
-      problem:
-        "Mahasiswa dan dosen pembimbing kesulitan melacak versi dokumen terakhir serta riwayat revisi sebelumnya secara kronologis.",
-      solution:
-        "Menyusun Use Case, Activity Diagram, dan ERD untuk 3 aktor utama (Mahasiswa, Dosen, Admin Prodi), lalu mengimplementasikannya dengan framework Laravel (Migrations, Eloquent ORM, RBAC Middleware, REST API) dan MySQL.",
-      role: "System Analyst & Full-Stack Laravel Developer",
-    },
-    checklist: [
-      { label: "Identifikasi aktor, kebutuhan fungsional, & Use Case Diagram", done: true },
-      { label: "Pemodelan Activity Diagram, Sequence Diagram, & ERD", done: true },
-      { label: "Setup project Laravel, Migrations, Seeder & Multi-Role Auth (Mahasiswa/Dosen/Admin)", done: false },
-      { label: "Implementasi modul jadwal bimbingan, upload revisi per bab & REST API", done: false },
-      { label: "Testing alur end-to-end, export logbook PDF, & deploy produksi", done: false },
-    ],
-  },
   {
     id: "kampusspace-booking",
     slug: "kampusspace-booking.md",
