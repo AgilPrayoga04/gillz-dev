@@ -463,6 +463,22 @@
 
           <div class="cv-item">
             <div class="cv-item-head">
+              <h3 class="cv-item-title">SiBimbingan · Portal Tracking Skripsi &amp; REST API (Laravel 11)</h3>
+              <span class="cv-item-date">2026 · Live</span>
+            </div>
+            <p class="cv-item-sub">
+              System Analyst &amp; Full-Stack Laravel Developer ·
+              <a href="https://sibimbingan.giilzdev.cv">sibimbingan.giilzdev.cv</a> ·
+              <a href="https://github.com/AgilPrayoga04/sibimbingan">github.com/AgilPrayoga04/sibimbingan</a>
+            </p>
+            <ul class="cv-bullets">
+              <li>Merancang <strong>6 entitas relasional (3NF)</strong> dan <strong>RBAC 3 aktor</strong> (Mahasiswa, Dosen, Admin Prodi) dengan kalkulasi progres 7 tahap bab otomatis, revisi berversi, pratinjau naskah A4, dan cetak Kartu Kendali PDF.</li>
+              <li>Membangun <strong>REST API <code>/api/v1</code></strong> ber-autentikasi Bearer Token (SHA-256), interactive Playground (<code>/api-docs</code>), koleksi Postman, serta di-deploy mandiri di <strong>Linux VPS (Ubuntu 24.04) + Cloudflare Tunnel</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-item-head">
               <h3 class="cv-item-title">DN360 Palembang · Sistem Informasi Rental Kamera 360°</h3>
               <span class="cv-item-date">2026 · Live</span>
             </div>
@@ -472,9 +488,8 @@
               <a href="https://github.com/AgilPrayoga04/dn360-rpl">github.com/AgilPrayoga04/dn360-rpl</a>
             </p>
             <ul class="cv-bullets">
-              <li>Merancang arsitektur <strong>3 aktor (Pelanggan, Admin, Pemilik)</strong> dengan DFD Level 0 dan <strong>9 entitas MySQL InnoDB</strong> ternormalisasi.</li>
-              <li>Membangun mekanisme <strong>anti-double-booking</strong> real-time menggunakan row-level locking (<code>SELECT ... FOR UPDATE</code>), kalkulasi durasi sewa, serta perhitungan denda otomatis.</li>
-              <li>Mengembangkan backend <strong>PHP + MySQL (PDO prepared statements)</strong> dengan RBAC, CSRF, wizard booking 5 langkah, verifikasi QRIS/COD, pelacakan kode unik, dan Laporan ACC Cetak PDF.</li>
+              <li>Merancang arsitektur <strong>3 aktor</strong> (DFD Level 0 &amp; <strong>9 entitas MySQL InnoDB</strong>) dengan mekanisme <strong>anti-double-booking</strong> real-time menggunakan row-level locking (<code>SELECT ... FOR UPDATE</code>) dan kalkulasi denda otomatis.</li>
+              <li>Mengembangkan backend <strong>PHP + MySQL (PDO)</strong> ber-RBAC &amp; CSRF dengan wizard booking 5 langkah, verifikasi QRIS/COD, pelacakan kode unik, serta Laporan ACC Cetak PDF.</li>
             </ul>
           </div>
 
@@ -489,8 +504,7 @@
               <a href="https://github.com/AgilPrayoga04/solvapos">github.com/AgilPrayoga04/solvapos</a>
             </p>
             <ul class="cv-bullets">
-              <li>Membangun aplikasi POS berbasis <strong>PHP + MySQL InnoDB (6 tabel)</strong> dengan pemisahan RBAC Pemilik vs Kasir, transaksi atomik anti-minus (<code>SELECT ... FOR UPDATE</code>), dan kartu mutasi stok otomatis.</li>
-              <li>Menyediakan struk thermal 58/80mm, laporan omzet &amp; ekspor CSV, Installable PWA, serta build aplikasi desktop Windows (<strong>Electron .exe</strong>).</li>
+              <li>Membangun aplikasi POS <strong>PHP + MySQL InnoDB (6 tabel)</strong> dengan RBAC Pemilik vs Kasir, pemotongan stok atomik anti-minus (<code>SELECT ... FOR UPDATE</code>), kartu mutasi stok, cetak struk 58/80mm, ekspor CSV, PWA, dan build <strong>Electron .exe</strong>.</li>
             </ul>
           </div>
 
@@ -500,8 +514,7 @@
               <span class="cv-item-date">2025 - 2026</span>
             </div>
             <ul class="cv-bullets">
-              <li>Membangun aplikasi desktop manajemen data berbasis <strong>Java (Swing) + MySQL</strong> dan sistem basis data relasional (Klinik Hewan, prototipe SiDonor).</li>
-              <li>Mengelola hosting <strong>Bot Telegram 24/7 di Linux VPS (Azure/GCP)</strong> serta integrasi <strong>WhatsApp Business API</strong> untuk kebutuhan operasional digital (JustPickup &amp; DN360).</li>
+              <li>Membangun aplikasi desktop <strong>Java (Swing) + MySQL</strong>, hosting <strong>Bot Telegram 24/7 di Linux VPS (Azure/GCP)</strong>, serta integrasi <strong>WhatsApp Business API</strong> untuk operasional digital (JustPickup &amp; DN360).</li>
             </ul>
           </div>
         </section>
@@ -517,19 +530,6 @@
             <ul class="cv-bullets">
               <li>Mengkoordinasikan pelaksanaan program kerja lintas divisi, komunikasi internal/eksternal prodi, serta kolaborasi kegiatan akademik dan teknologi mahasiswa Sistem Informasi.</li>
             </ul>
-          </div>
-        </section>
-
-        <section class="cv-section">
-          <h2 class="cv-heading">Proyek Berjalan <span>Public Roadmap</span></h2>
-          <div class="cv-item">
-            <div class="cv-item-head">
-              <h3 class="cv-item-title">SiBimbingan &amp; KampusSpace · Ekosistem SolvaTechno (@solvatechno)</h3>
-              <span class="cv-item-date">2026 · Building</span>
-            </div>
-            <p class="cv-summary">
-              Mengembangkan portal tracking bimbingan skripsi (<strong>SiBimbingan</strong>) dan blueprint reservasi ruang kampus (<strong>KampusSpace</strong>) secara terbuka di <strong>giilzdev.cv</strong> dan GitHub.
-            </p>
           </div>
         </section>
       </main>
@@ -578,9 +578,10 @@
           <div class="skill-group">
             <span class="skill-group-title">Infra, Security &amp; API</span>
             <div class="skill-tags">
+              <span class="skill-tag">REST API</span>
               <span class="skill-tag">Linux VPS</span>
-              <span class="skill-tag">Telegram Bot</span>
-              <span class="skill-tag">WA API</span>
+              <span class="skill-tag">Cloudflare</span>
+              <span class="skill-tag">Telegram / WA API</span>
               <span class="skill-tag">RBAC</span>
               <span class="skill-tag">CSRF</span>
               <span class="skill-tag">Row Locking</span>
