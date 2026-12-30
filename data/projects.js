@@ -223,7 +223,7 @@ export const PIPELINE_STEPS = [
     outputs: [
       "Pengujian alur end-to-end di layar mobile & desktop + pengecekan performa",
       "Versi terkelola rapi dengan Git & dokumentasi teknis di GitHub",
-      "Publikasi live & rangkuman visual proyek di gillz.dev dan @solvatechno",
+      "Publikasi live & rangkuman visual proyek di giilzdev.cv dan @solvatechno",
     ],
     visualType: "ship",
     tools: ["Git", "GitHub", "VS Code", "HTML5", "JavaScript"],

@@ -1,4 +1,4 @@
-# gillz.dev | Portofolio Personal Agil Prayoga
+# giilzdev.cv | Portofolio Personal Agil Prayoga
 
 Website portofolio statis yang ringan, responsif (PC & HP), orisinal (System Analyst × Blueprint Cyan Architecture), dan siap di-deploy ke **Cloudflare Pages (`*.pages.dev`)** tanpa *build step*.
 
@@ -14,7 +14,7 @@ Website portofolio statis yang ringan, responsif (PC & HP), orisinal (System Ana
 ├── js/
 │   └── main.js         # Logika Live Phase Console, Pipeline Inspector, Cards/List, Markdown modal, 3D Spiral Album, Lightbox, Copy • Open ↗
 ├── assets/
-│   ├── favicon.svg     # Ikon browser gillz.dev
+│   ├── favicon.svg     # Ikon browser giilzdev.cv
 │   └── album/          # Folder tempat menaruh foto-foto asli kamu (.jpg / .webp / .png)
 └── README.md
 ```
