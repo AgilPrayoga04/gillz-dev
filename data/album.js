@@ -22,7 +22,7 @@ export const ALBUM_ITEMS = [
     tag: "WORKSPACE",
     location: "Palembang",
     date: "Des 2026",
-    image: "./assets/album/frame-01.svg",
+    image: "./assets/album/frame-01.svg?v=20261231",
     caption:
       "Sketsa ERD, alur tabel MySQL, dan secangkir kopi sebelum mulai ngoding fitur inti di VS Code.",
   },
@@ -44,7 +44,7 @@ export const ALBUM_ITEMS = [
     tag: "@SOLVATECHNO",
     location: "Figma Canvas",
     date: "2026",
-    image: "./assets/album/frame-03.svg",
+    image: "./assets/album/frame-03.svg?v=20261231",
     caption:
       "Eksperimen layout gelap, tipografi editorial, dan komponen mobile-first yang dibagikan di Instagram @solvatechno.",
   },
@@ -55,7 +55,7 @@ export const ALBUM_ITEMS = [
     tag: "CAMPUS LIFE",
     location: "Palembang",
     date: "2026",
-    image: "./assets/album/frame-04.svg",
+    image: "./assets/album/frame-04.svg?v=20261231",
     caption:
       "Diskusi analisis sistem, diagram DFD Level 0–1, dan pemodelan UML bareng teman satu angkatan Sistem Informasi.",
   },
@@ -73,12 +73,12 @@ export const ALBUM_ITEMS = [
   {
     id: "album-06",
     frame: "FRAME 06",
-    title: "Palembang Midnight & Creative Reset",
-    tag: "MOMENTS",
+    title: "SiBimbingan · Laravel 11 & API",
+    tag: "LARAVEL 11",
     location: "Palembang, ID",
     date: "2026",
-    image: "./assets/album/frame-06.svg",
+    image: "./assets/projects/sibimbingan-dashboard.png?v=20261231",
     caption:
-      "Jeda sejenak di luar layar untuk merapikan ide produk, sketsa alur sistem, dan eksplorasi visual baru di Palembang.",
+      "Portal tracking bimbingan skripsi 3-role (Mahasiswa, Dosen, Admin) berbasis Laravel 11, grafik cincin 3-ring SVG, cetak Kartu Kendali A4, dan REST API v1.",
   },
 ];
