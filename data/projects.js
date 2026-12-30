@@ -507,6 +507,80 @@ export const COMPLETED_PROJECTS = [
  */
 export const ROADMAP_PROJECTS = [
   {
+    id: "justpickup-hub",
+    slug: "justpickup-hub.md",
+    type: "roadmap",
+    title: "JustPickup Hub: Order & Notifikasi WA",
+    subtitle: "Backend Manajemen Antrean Pesanan & Webhook WhatsApp Business API",
+    year: "2027",
+    status: "In Design",
+    accent: "cyan",
+    summary:
+      "Pengembangan backend sistem pemesanan & antrean untuk usaha JustPickup dengan integrasi WhatsApp Business API otomatis (konfirmasi order, status siap ambil) dan dashboard rekap harian yang di-host di Linux VPS.",
+    techStack: ["Laravel", "MySQL", "REST API", "Linux VPS", "WA API"],
+    highlights: [
+      "Antrean pesanan real-time dengan status otomatis (Diterima, Diproses, Siap Ambil, Selesai)",
+      "Integrasi webhook WhatsApp Business API & Bot Telegram untuk notifikasi pelanggan dan admin",
+      "Laporan penjualan harian & performa menu terlaris dengan ekspor CSV/PDF",
+    ],
+    links: {
+      github: "https://github.com/AgilPrayoga04",
+    },
+    markdown: {
+      overview:
+        "JustPickup Hub berangkat dari kebutuhan operasional nyata usaha JustPickup agar pencatatan pesanan pelanggan tidak lagi bercampur di chat WhatsApp manual.",
+      problem:
+        "Saat jam ramai, admin kesulitan memperbarui status pesanan satu per satu lewat chat manual sehingga rawan keterlambatan konfirmasi ke pelanggan.",
+      solution:
+        "Merancang REST API Laravel + Queue Worker di Linux VPS yang otomatis mengirim pesan status pesanan via WhatsApp Business API setiap kali status di dashboard kasir berubah.",
+      role: "Backend Engineer & System Architect",
+    },
+    checklist: [
+      { label: "Pemetaan alur order JustPickup & skema database pesanan-antrean", done: true },
+      { label: "Perancangan kontrak webhook WhatsApp Business API & status flow", done: true },
+      { label: "Implementasi backend Laravel, queue notifikasi & panel kasir", done: false },
+      { label: "Uji coba end-to-end dengan pelanggan nyata & deploy Linux VPS", done: false },
+      { label: "Publikasi studi kasus & dokumentasi API di GitHub", done: false },
+    ],
+  },
+  {
+    id: "siaset-helpdesk-it",
+    slug: "siaset-helpdesk-it.md",
+    type: "roadmap",
+    title: "SiAset & Helpdesk IT Enterprise",
+    subtitle: "Manajemen Inventaris Perangkat QR Code & Ticketing Gangguan TI",
+    year: "2027",
+    status: "Blueprint",
+    accent: "amber",
+    summary:
+      "Sistem informasi operasional divisi TI untuk instansi/perusahaan: pendataan aset komputer & jaringan berbasis QR Code, pelaporan tiket gangguan dengan SLA tracker, serta riwayat pemeliharaan berkala.",
+    techStack: ["Laravel", "MySQL", "REST API", "ERD", "UML"],
+    highlights: [
+      "Inventarisasi perangkat TI (PC, router, printer) dengan label QR Code untuk audit cepat di lapangan",
+      "Sistem ticketing gangguan multi-prioritas (Low, Medium, High, Critical) dengan tracking SLA teknisi",
+      "Riwayat perbaikan per unit aset & laporan bulanan kesiapan infrastruktur TI",
+    ],
+    links: {
+      github: "https://github.com/AgilPrayoga04",
+    },
+    markdown: {
+      overview:
+        "SiAset & Helpdesk IT dirancang untuk menjawab kebutuhan umum divisi IT di instansi pemerintahan, rumah sakit, dan perusahaan skala menengah yang masih mencatat laporan kerusakan perangkat lewat chat atau spreadsheet.",
+      problem:
+        "Riwayat kerusakan perangkat tidak terlacak per unit aset dan laporan gangguan user sering tidak jelas prioritas maupun status penanganannya.",
+      solution:
+        "Menyusun ERD relasi aset-tiket-teknisi-maintenance, alur eskalasi SLA, serta dashboard monitoring real-time berbasis Laravel + MySQL.",
+      role: "System Analyst & Full-Stack Developer",
+    },
+    checklist: [
+      { label: "Analisis proses bisnis helpdesk TI & pemodelan DFD / ERD aset-tiket", done: true },
+      { label: "Perancangan alur SLA, role (User, Teknisi, IT Manager) & QR Code aset", done: false },
+      { label: "Implementasi modul ticketing, log maintenance & notifikasi Telegram/WA", done: false },
+      { label: "Dashboard analitik MTTR (Mean Time To Repair) & export laporan bulanan", done: false },
+      { label: "Testing multi-role & publikasi demo live", done: false },
+    ],
+  },
+  {
     id: "kampusspace-booking",
     slug: "kampusspace-booking.md",
     type: "roadmap",

@@ -9,10 +9,10 @@ import {
   COMPLETED_PROJECTS,
   ROADMAP_PROJECTS,
   COLLAB_SLOT,
-} from "../data/projects.js";
-import { ALBUM_ITEMS } from "../data/album.js";
-import { I18N } from "../data/i18n.js";
-import { iconSvg, getTechIconName, getSocialIconName } from "./icons.js";
+} from "../data/projects.js?v=20261231";
+import { ALBUM_ITEMS } from "../data/album.js?v=20261231";
+import { I18N } from "../data/i18n.js?v=20261231";
+import { iconSvg, getTechIconName, getSocialIconName } from "./icons.js?v=20261231";
 
 /* ==========================================================================
    Global State & Helpers
