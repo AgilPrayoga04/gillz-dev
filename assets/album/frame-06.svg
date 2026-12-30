@@ -7,9 +7,9 @@
     </linearGradient>
   </defs>
   <rect width="800" height="560" fill="url(#g6)"/>
-  <circle cx="400" cy="240" r="128" fill="#38bdf8" fill-opacity="0.18"/>
-  <circle cx="400" cy="240" r="76" fill="#7dd3fc" fill-opacity="0.28"/>
-  <path d="M0 368 Q200 318 400 356 T800 342 V560 H0 Z" fill="#070a10" fill-opacity="0.88"/>
-  <text x="78" y="438" fill="#f0f9ff" font-family="Georgia, serif" font-style="italic" font-size="44">Palembang Midnight</text>
-  <text x="78" y="476" fill="#7dd3fc" font-family="monospace" font-size="14">FRAME 06 // GANTI DENGAN FOTO MOMEN FAVORIT KAMU</text>
+  <circle cx="400" cy="210" r="128" fill="#38bdf8" fill-opacity="0.18"/>
+  <circle cx="400" cy="210" r="76" fill="#7dd3fc" fill-opacity="0.28"/>
+  <path d="M0 340 Q200 290 400 328 T800 314 V560 H0 Z" fill="#070a10" fill-opacity="0.88"/>
+  <text x="400" y="218" text-anchor="middle" fill="#f0f9ff" font-family="Georgia, serif" font-style="italic" font-size="36">Palembang Midnight</text>
+  <text x="400" y="250" text-anchor="middle" fill="#bae6fd" font-family="monospace" font-size="12" letter-spacing="1.6">BUILD IN PUBLIC · 2026</text>
 </svg>

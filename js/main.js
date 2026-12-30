@@ -2,6 +2,7 @@ import {
   SITE_META,
   ABOUT_PROFILE,
   CURRENT_FOCUS,
+  JOURNEY_TIMELINE,
   PIPELINE_STEPS,
   ECOSYSTEM_LINKS,
   TOOLKIT_GROUPS,
@@ -340,10 +341,12 @@ function applyLanguage(lang) {
   });
 
   renderAboutSection();
+  renderJourneyTimeline();
   renderCompletedProjects();
   renderRoadmapProjects();
   renderContactDirectory();
   bindCardHoverEffects();
+  refreshScrollTriggers();
 }
 
 function setupLanguageSwitcher() {
@@ -368,6 +371,65 @@ function setupLanguageSwitcher() {
   });
 
   applyLanguage(state.lang);
+}
+
+function renderJourneyTimeline() {
+  const list = document.getElementById("journeyList");
+  if (!list || !JOURNEY_TIMELINE?.length) return;
+  const isEn = state.lang === "en";
+
+  list.innerHTML = JOURNEY_TIMELINE.map(
+    (item, idx) => `
+      <li class="journey-step ${idx === 0 ? "is-active is-reached" : ""}" data-journey-step="${idx}">
+        <span class="journey-step-dot" aria-hidden="true"></span>
+        <div class="journey-step-meta">
+          <span class="journey-step-num">${escapeHtml(item.step)}</span>
+          <span class="journey-step-period">${escapeHtml(item.period)}</span>
+          <span class="journey-step-tag">${escapeHtml(isEn ? item.tagEn : item.tag)}</span>
+        </div>
+        <h3 class="journey-step-title">${escapeHtml(isEn ? item.titleEn : item.title)}</h3>
+        <p class="journey-step-summary">${escapeHtml(isEn ? item.summaryEn : item.summary)}</p>
+      </li>
+    `
+  ).join("");
+}
+
+function setupJourneyTimelineScroll() {
+  const wrap = document.getElementById("journeyTrackWrap");
+  const fill = document.getElementById("journeyRailFill");
+  if (!wrap || !fill) return;
+
+  if (prefersReducedMotion || !window.gsap || !window.ScrollTrigger) {
+    fill.style.transform = "scaleY(1)";
+    wrap.querySelectorAll(".journey-step").forEach((el) => el.classList.add("is-reached"));
+    return;
+  }
+
+  window.ScrollTrigger.create({
+    trigger: wrap,
+    start: "top 72%",
+    end: "bottom 68%",
+    scrub: 0.25,
+    onUpdate: (self) => {
+      const p = self.progress;
+      fill.style.transform = `scaleY(${p.toFixed(4)})`;
+      const steps = wrap.querySelectorAll(".journey-step");
+      const count = steps.length;
+      if (!count) return;
+      const activeIdx = Math.min(count - 1, Math.floor(p * count));
+      steps.forEach((stepEl, i) => {
+        const reached = i <= activeIdx || p >= 0.98;
+        const active = i === activeIdx;
+        stepEl.classList.toggle("is-reached", reached);
+        stepEl.classList.toggle("is-active", active);
+        if (active) {
+          stepEl.setAttribute("aria-current", "step");
+        } else {
+          stepEl.removeAttribute("aria-current");
+        }
+      });
+    },
+  });
 }
 
 /* ==========================================================================
@@ -759,6 +821,7 @@ function setupWorkControls() {
     renderCompletedProjects();
     renderRoadmapProjects();
     bindCardHoverEffects();
+    refreshScrollTriggers();
   };
 
   const setMode = (mode) => {
@@ -785,6 +848,7 @@ function setupWorkControls() {
     });
     renderRoadmapProjects();
     bindCardHoverEffects();
+    refreshScrollTriggers();
   });
 
   sync();
@@ -1129,6 +1193,7 @@ function setupAlbumControls() {
     } else {
       stopSpiralLoop();
     }
+    refreshScrollTriggers();
   };
 
   spiralViewBtn?.addEventListener("click", () => setAlbumView("spiral"));
@@ -1247,6 +1312,25 @@ function setupAlbumControls() {
   });
 
   setAlbumView("spiral");
+
+  // Pause 3D spiral RAF loop whenever #album is off-screen to keep page scrolling 60fps
+  if ("IntersectionObserver" in window) {
+    const albumSec = document.getElementById("album");
+    if (albumSec) {
+      const spiralObs = new IntersectionObserver(
+        (entries) => {
+          const visible = entries[0]?.isIntersecting;
+          if (visible && state.albumViewMode === "spiral") {
+            startSpiralLoop();
+          } else {
+            stopSpiralLoop();
+          }
+        },
+        { rootMargin: "120px 0px" }
+      );
+      spiralObs.observe(albumSec);
+    }
+  }
 }
 
 /* ==========================================================================
@@ -1285,6 +1369,7 @@ function openLightbox(idx, triggerEl = null) {
   lightboxEl.classList.add("is-open");
   lightboxEl.setAttribute("aria-hidden", "false");
   document.body.classList.add("is-locked");
+  lenisInstance?.stop();
   lightboxCloseBtn?.focus();
 }
 
@@ -1293,6 +1378,7 @@ function closeLightbox() {
   lightboxEl.classList.remove("is-open");
   lightboxEl.setAttribute("aria-hidden", "true");
   document.body.classList.remove("is-locked");
+  lenisInstance?.start();
   if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") {
     state.lastFocusedEl.focus();
   }
@@ -1498,13 +1584,14 @@ function openProjectModal(projectId, triggerEl = null) {
   if (project.links?.github) actionBars.push(renderMicroBar(project.links.github, "GitHub ↗"));
 
   modalFooter.innerHTML = `
-    <span class="mono-muted">Update checklist via <code>data/projects.js</code></span>
+    <span class="mono-muted">giilzdev.cv · Case Study &amp; Blueprint</span>
     <div class="md-footer-actions">${actionBars.join("")}</div>
   `;
 
   modalBackdrop.classList.add("is-open");
   modalBackdrop.setAttribute("aria-hidden", "false");
   document.body.classList.add("is-locked");
+  lenisInstance?.stop();
   modalBody.scrollTop = 0;
   modalCloseBtn?.focus();
 }
@@ -1514,6 +1601,7 @@ function closeProjectModal() {
   modalBackdrop.classList.remove("is-open");
   modalBackdrop.setAttribute("aria-hidden", "true");
   document.body.classList.remove("is-locked");
+  lenisInstance?.start();
   if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") {
     state.lastFocusedEl.focus();
   }
@@ -1667,6 +1755,7 @@ function setupMobileDrawer() {
     drawer.setAttribute("aria-hidden", "false");
     openBtn.setAttribute("aria-expanded", "true");
     document.body.classList.add("is-locked");
+    lenisInstance?.stop();
     closeBtn.focus();
   };
 
@@ -1676,6 +1765,7 @@ function setupMobileDrawer() {
     drawer.setAttribute("aria-hidden", "true");
     openBtn.setAttribute("aria-expanded", "false");
     document.body.classList.remove("is-locked");
+    lenisInstance?.start();
     openBtn.focus();
   };
 
@@ -1691,6 +1781,7 @@ function setupMobileDrawer() {
       drawer.setAttribute("aria-hidden", "true");
       openBtn.setAttribute("aria-expanded", "false");
       document.body.classList.remove("is-locked");
+      lenisInstance?.start();
     });
   });
 
@@ -1829,28 +1920,180 @@ function setupScrollSpy() {
   updateActiveSection();
 }
 
-function setupScrollReveal() {
-  const targets = document.querySelectorAll(".reveal");
-  if (!targets.length) return;
+let lenisInstance = null;
 
-  if (!("IntersectionObserver" in window) || prefersReducedMotion) {
-    targets.forEach((el) => el.classList.add("is-visible"));
+function refreshScrollTriggers() {
+  if (window.ScrollTrigger) {
+    requestAnimationFrame(() => window.ScrollTrigger.refresh());
+  }
+}
+
+function setupSmoothScrollAndMotion() {
+  const gsap = window.gsap;
+  const ScrollTrigger = window.ScrollTrigger;
+  const Lenis = window.Lenis;
+  const targets = Array.from(document.querySelectorAll(".reveal"));
+
+  // Reduced motion or offline/CDN fallback
+  if (prefersReducedMotion || !gsap || !ScrollTrigger) {
+    if (!("IntersectionObserver" in window) || prefersReducedMotion) {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+    );
+    targets.forEach((el) => observer.observe(el));
     return;
   }
 
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
-  );
+  gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add("has-gsap-scroll");
 
-  targets.forEach((el) => observer.observe(el));
+  // 1. Lenis Inertial Smooth Scroll synced to GSAP Ticker (snappy & lightweight)
+  if (Lenis) {
+    lenisInstance = new Lenis({
+      duration: 0.72,
+      easing: (t) => 1 - Math.pow(1 - t, 3),
+      smoothWheel: true,
+      wheelMultiplier: 1.05,
+      touchMultiplier: 1.35,
+    });
+
+    lenisInstance.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((time) => {
+      lenisInstance.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+
+    // Smooth anchor links via Lenis
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        const href = anchor.getAttribute("href");
+        if (!href || href === "#") return;
+        const targetEl = document.querySelector(href);
+        if (!targetEl) return;
+        e.preventDefault();
+        lenisInstance.scrollTo(targetEl, { offset: -76, duration: 0.75 });
+      });
+    });
+  }
+
+  // 2. Top Scroll Progress Indicator (scrubbed 0 -> 1)
+  const progressBar = document.getElementById("scrollProgressBar");
+  if (progressBar) {
+    gsap.to(progressBar, {
+      scaleX: 1,
+      ease: "none",
+      scrollTrigger: {
+        trigger: document.body,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.18,
+      },
+    });
+  }
+
+  // 3. Hero Entrance Choreography (above the fold)
+  const heroReveals = Array.from(document.querySelectorAll("#home .reveal"));
+  if (heroReveals.length) {
+    gsap.fromTo(
+      heroReveals,
+      { opacity: 0, y: 24 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.85,
+        stagger: 0.08,
+        ease: "power3.out",
+        clearProps: "transform",
+        onComplete: () => heroReveals.forEach((el) => el.classList.add("is-visible")),
+      }
+    );
+  }
+
+  // 4. Lightweight Scroll-Scrubbed Depth on Hero 3D Chipset
+  const heroIsoWrap = document.querySelector(".hero-iso-wrap");
+  if (heroIsoWrap && isFinePointer) {
+    gsap.to(heroIsoWrap, {
+      y: -36,
+      ease: "none",
+      scrollTrigger: {
+        trigger: "#home",
+        start: "top top",
+        end: "bottom top",
+        scrub: 0.4,
+      },
+    });
+  }
+
+  // 5. Batched Editorial Reveals for Below-the-Fold Sections
+  const belowFoldReveals = targets.filter((el) => !el.closest("#home"));
+  if (belowFoldReveals.length) {
+    gsap.set(belowFoldReveals, { opacity: 0, y: 28 });
+
+    ScrollTrigger.batch(belowFoldReveals, {
+      interval: 0.08,
+      batchMax: 4,
+      start: "top 88%",
+      once: true,
+      onEnter: (batch) => {
+        gsap.to(batch, {
+          opacity: 1,
+          y: 0,
+          duration: 0.75,
+          stagger: 0.09,
+          ease: "power3.out",
+          overwrite: true,
+          clearProps: "transform",
+          onComplete: () => batch.forEach((el) => el.classList.add("is-visible")),
+        });
+      },
+    });
+  }
+
+  // 6. Staggered Child Cards on Section Enter (About cards, Certs, Contact links)
+  const staggerGroups = [
+    { trigger: "#about", selector: ".about-card" },
+    { trigger: ".about-certs-block", selector: ".cert-card" },
+    { trigger: "#contact", selector: ".dir-row" },
+  ];
+
+  staggerGroups.forEach(({ trigger, selector }) => {
+    const items = document.querySelectorAll(selector);
+    if (!items.length) return;
+    gsap.fromTo(
+      items,
+      { opacity: 0, y: 20 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.65,
+        stagger: 0.08,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger,
+          start: "top 82%",
+          once: true,
+        },
+      }
+    );
+  });
+
+  // 7. Scroll-Progress Vertical Experience Timeline
+  setupJourneyTimelineScroll();
+
+  // Refresh after web fonts & images settle
+  window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
 }
 
 /* ==========================================================================
@@ -1883,7 +2126,7 @@ function init() {
   setupDesktopAtmosphere();
   bindCardHoverEffects();
   setupScrollSpy();
-  setupScrollReveal();
+  setupSmoothScrollAndMotion();
 }
 
 init();

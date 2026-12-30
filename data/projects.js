@@ -13,13 +13,15 @@
  */
 
 export const SITE_META = {
-  brand: "gillz.dev",
+  brand: "giilzdev.cv",
   name: "Agil Prayoga",
-  role: "Information Systems Student · System Analyst · Web Developer",
+  role: "Information Systems Student · System Analyst · Software & Web Developer",
   location: "Palembang, Indonesia",
   statusText: "Mahasiswa Sistem Informasi · Terbuka untuk Proyek & Kolaborasi",
   year: "2026",
   email: "agilprayoga02@gmail.com",
+  phoneDisplay: "+62 856-0924-3912",
+  whatsapp: "https://wa.me/6285609243912",
   linkedin: "https://www.linkedin.com/in/agil-prayoga/",
   cvPath: "./assets/CV-Agil-Prayoga.pdf",
   cvPreviewPath: "./cv.html",
@@ -35,30 +37,30 @@ export const ABOUT_PROFILE = {
   semester: "Semester 5",
   period: "2024 - Sekarang",
   summaryId:
-    "Saya mahasiswa S1 Sistem Informasi semester 5 di Universitas Indo Global Mandiri Palembang. Fokus utama saya berada di irisan antara System Analysis (memetakan masalah bisnis ke DFD, ERD, dan UML) dan Web Development (membangun aplikasi PHP, MySQL, serta antarmuka modern yang ringan di HP).",
+    "Saya mahasiswa S1 Sistem Informasi semester 5 (IPK 3.89) di Universitas Indo Global Mandiri Palembang sekaligus Wakil Ketua Himpunan (Wakahim 1) HIMSI UIGM 2026-2027. Fokus saya berada di irisan System Analysis (DFD, ERD, UML) dan Software/Web Engineering lintas stack (PHP/Laravel, JavaScript, Java, Python, MySQL, Linux VPS & integrasi API).",
   summaryEn:
-    "I am a 5th-semester Information Systems undergraduate at Universitas Indo Global Mandiri Palembang. My core focus sits at the intersection of System Analysis (translating business problems into DFD, ERD, and UML) and Web Development (building lightweight PHP, MySQL, and modern mobile-first web apps).",
+    "I am a 5th-semester Information Systems undergraduate (GPA 3.89) at Universitas Indo Global Mandiri Palembang and Vice Chair (Wakahim 1) of HIMSI UIGM 2026-2027. My focus bridges System Analysis (DFD, ERD, UML) and multi-stack Software/Web Engineering (PHP/Laravel, JavaScript, Java, Python, MySQL, Linux VPS & API integrations).",
   highlights: [
     {
-      labelId: "Pendidikan",
-      labelEn: "Education",
+      labelId: "Pendidikan & IPK",
+      labelEn: "Education & GPA",
       title: "Universitas Indo Global Mandiri Palembang",
-      subId: "S1 Sistem Informasi · Semester 5 (Aktif)",
-      subEn: "B.S. in Information Systems · Semester 5 (Active)",
+      subId: "S1 Sistem Informasi · Semester 5 · IPK 3.89 / 4.00",
+      subEn: "B.S. in Information Systems · Semester 5 · GPA 3.89 / 4.00",
     },
     {
       labelId: "Fokus Keahlian",
       labelEn: "Core Focus",
-      title: "System Analysis & Web Engineering",
-      subId: "DFD, ERD, UML, Database Design, PHP, MySQL, UI/UX Figma",
-      subEn: "DFD, ERD, UML, Database Design, PHP, MySQL, Figma UI/UX",
+      title: "System Analysis & Multi-Stack Engineering",
+      subId: "DFD, ERD, UML, PHP/Laravel, JS, Java, Python, MySQL, Linux VPS & API",
+      subEn: "DFD, ERD, UML, PHP/Laravel, JS, Java, Python, MySQL, Linux VPS & APIs",
     },
     {
-      labelId: "Prinsip Kerja",
-      labelEn: "Work Ethos",
-      title: "Build in Public · Ship Real Systems",
-      subId: "Membangun solusi operasional nyata untuk UMKM & kebutuhan lokal",
-      subEn: "Shipping practical operational web systems for SMEs & local businesses",
+      labelId: "Organisasi & Kepemimpinan",
+      labelEn: "Leadership",
+      title: "Wakahim 1 HIMSI UIGM (2026-2027)",
+      subId: "Menggerakkan program kerja himpunan; sebelumnya BPI 2025/2026 & Divisi Medkom",
+      subEn: "Leading student association initiatives; previously BPI 2025/2026 & Medkom",
     },
   ],
   certifications: [
@@ -88,10 +90,68 @@ export const ABOUT_PROFILE = {
  * Edit kapan saja sesuai aktivitas & fokus bulan ini.
  */
 export const CURRENT_FOCUS = [
-  { label: "NOW BUILDING", value: "SiBimbingan · Tracking Skripsi", accent: "live" },
-  { label: "FOCUS", value: "ERD Modeling & Clean PHP/MySQL" },
+  { label: "NOW BUILDING", value: "SiBimbingan · Laravel System", accent: "live" },
+  { label: "FOCUS", value: "Backend Laravel, REST API & MySQL" },
   { label: "LIVE SHIPPED", value: "DN360 & SolvaPOS (Demo + .exe)" },
-  { label: "BASE", value: "Palembang, ID · Open Collab" },
+  { label: "BASE", value: "Palembang, ID · Open for Internship" },
+];
+
+/**
+ * EXPERIENCE & JOURNEY TIMELINE (Scroll-Progress Vertical Story)
+ */
+export const JOURNEY_TIMELINE = [
+  {
+    id: "uigm-2024",
+    step: "01",
+    period: "2024 - Sekarang",
+    tag: "AKADEMIK",
+    tagEn: "ACADEMIC",
+    title: "S1 Sistem Informasi · UIGM Palembang",
+    titleEn: "B.S. Information Systems · UIGM Palembang",
+    summary:
+      "Menjaga IPK 3.89 / 4.00 (IPS Smt 4: 3.87) dengan fokus pada pemodelan sistem (DFD, ERD, UML), Database Programming, Optimasi Basis Data, dan Rekayasa Perangkat Lunak.",
+    summaryEn:
+      "Maintaining a 3.89 / 4.00 GPA focusing on system modeling (DFD, ERD, UML), Database Programming, Database Optimization, and Software Engineering.",
+  },
+  {
+    id: "cert-org-2025",
+    step: "02",
+    period: "2025",
+    tag: "ORGANISASI & PELATIHAN",
+    tagEn: "ORG & TRAINING",
+    title: "BPI & Medkom HIMSI · DTS Komdigi, Dicoding & GCP",
+    titleEn: "HIMSI BPI & Medkom · DTS Komdigi, Dicoding & GCP",
+    summary:
+      "Aktif di divisi Medkom dan BPI HIMSI UIGM 2025/2026 sambil menuntaskan 3 sertifikasi Digital Talent Scholarship (Cloud, Keamanan AI, Ethical Hacker), Dicoding, IDCamp, dan Google Cloud Arcade Fasilitator.",
+    summaryEn:
+      "Served in HIMSI UIGM Medkom & BPI 2025/2026 while completing 3 Digital Talent Scholarship certifications, Dicoding, IDCamp, and Google Cloud Arcade Facilitator.",
+  },
+  {
+    id: "shipped-2025-2026",
+    step: "03",
+    period: "2025 - 2026",
+    tag: "SHIPPED SYSTEMS",
+    tagEn: "SHIPPED SYSTEMS",
+    title: "DN360 Palembang, SolvaPOS & Otomasi VPS 24/7",
+    titleEn: "DN360 Palembang, SolvaPOS & 24/7 VPS Automation",
+    summary:
+      "Merilis sistem rental kamera DN360 (9 entitas InnoDB, anti-double-booking), aplikasi kasir SolvaPOS (Web, PWA, Windows .exe), aplikasi Dinas Kehutanan (Java + MySQL), serta Bot Telegram VPS & WhatsApp API untuk JustPickup.",
+    summaryEn:
+      "Shipped DN360 camera rental system (9 InnoDB entities, row-locking), SolvaPOS (Web, PWA, Windows .exe), Forestry Office desktop app (Java + MySQL), plus 24/7 Telegram VPS bots & WhatsApp API for JustPickup.",
+  },
+  {
+    id: "wakahim-2026",
+    step: "04",
+    period: "2026 - 2027",
+    tag: "KEPEMIMPINAN & NEXT",
+    tagEn: "LEADERSHIP & NEXT",
+    title: "Wakahim 1 HIMSI UIGM & Ekspansi Backend Laravel",
+    titleEn: "Vice Chair (Wakahim 1) HIMSI UIGM & Laravel Backend",
+    summary:
+      "Mengemban amanah Wakil Ketua Himpunan (Wakahim 1) HIMSI UIGM 2026-2027 sambil membangun sistem akademik SiBimbingan berbasis Laravel & REST API untuk persiapan Kerja Praktik / Magang Software Engineering.",
+    summaryEn:
+      "Serving as Vice Chair (Wakahim 1) of HIMSI UIGM 2026-2027 while building the SiBimbingan academic platform with Laravel & REST API for Software Engineering internships.",
+  },
 ];
 
 /**
@@ -184,6 +244,18 @@ export const ECOSYSTEM_LINKS = [
       "Primary channel for web project inquiries, system analysis work, SME collaborations, or IT internship opportunities.",
   },
   {
+    id: "whatsapp",
+    label: "WhatsApp",
+    handle: "+62 856-0924-3912",
+    copyValue: "085609243912",
+    url: "https://wa.me/6285609243912?text=Halo%20Agil%2C%20saya%20melihat%20portofolio%20giilzdev.cv",
+    badge: "FAST RESPONSE",
+    description:
+      "Kontak cepat untuk koordinasi magang/KP, diskusi proyek web, atau kolaborasi teknis.",
+    descriptionEn:
+      "Direct WhatsApp line for internship inquiries, project discussions, or technical collaboration.",
+  },
+  {
     id: "linkedin",
     label: "LinkedIn",
     handle: "linkedin.com/in/agil-prayoga",
@@ -251,12 +323,12 @@ export const TOOLKIT_GROUPS = [
     items: ["DFD", "ERD", "UML", "Database Design", "Requirement Modeling"],
   },
   {
-    category: "Web Development",
-    items: ["PHP", "MySQL", "HTML5", "CSS3", "JavaScript"],
+    category: "Languages & Backend",
+    items: ["PHP / Laravel", "JavaScript", "Java", "Python", "MySQL", "HTML5", "CSS3"],
   },
   {
-    category: "Design & Tools",
-    items: ["Figma", "UI/UX Design", "Git", "GitHub", "VS Code"],
+    category: "Infra, API & Tools",
+    items: ["Linux VPS", "REST / Bot API", "Git", "GitHub", "Figma", "VS Code"],
   },
 ];
 
@@ -389,15 +461,15 @@ export const ROADMAP_PROJECTS = [
     title: "SiBimbingan: Tracking Skripsi & Logbook",
     subtitle: "Portal Penjadwalan Bimbingan & Riwayat Revisi Mahasiswa–Dosen",
     year: "2026",
-    status: "In Design",
+    status: "Building",
     accent: "crimson",
     summary:
-      "Sistem informasi akademik untuk memantau progres bab skripsi, pengajuan jadwal bimbingan, serta arsip catatan revisi dosen agar proses tugas akhir lebih terstruktur dan transparan.",
-    techStack: ["UML", "ERD", "Figma", "PHP", "MySQL"],
+      "Sistem informasi akademik berbasis Laravel untuk memantau progres bab skripsi, pengajuan jadwal bimbingan, serta arsip catatan revisi dosen agar proses tugas akhir lebih terstruktur dan transparan.",
+    techStack: ["Laravel", "PHP", "MySQL", "REST API", "UML", "ERD"],
     highlights: [
-      "Timeline progres per bab (Proposal, Bab I–V, Sidang) dengan status persetujuan dosen",
-      "Logbook bimbingan digital terverifikasi untuk menggantikan kartu kendali kertas",
-      "Pengajuan slot jadwal bimbingan & ringkasan catatan revisi terpusat",
+      "Timeline progres per bab (Proposal, Bab I-V, Sidang) dengan status persetujuan dosen & autentikasi multi-role",
+      "Logbook bimbingan digital terverifikasi & export rekap PDF untuk menggantikan kartu kendali kertas",
+      "Pengajuan slot jadwal bimbingan, arsip catatan revisi terpusat, serta REST API endpoint teruji",
     ],
     links: {
       github: "https://github.com/AgilPrayoga04",
@@ -408,15 +480,15 @@ export const ROADMAP_PROJECTS = [
       problem:
         "Mahasiswa dan dosen pembimbing kesulitan melacak versi dokumen terakhir serta riwayat revisi sebelumnya secara kronologis.",
       solution:
-        "Menyusun Use Case, Activity Diagram, dan Class Diagram (UML) untuk 3 aktor utama (Mahasiswa, Dosen, Admin Prodi), lalu merancang UI dashboard bersih di Figma sebelum masuk fase pengembangan kode.",
-      role: "System Analyst & UI/UX Designer",
+        "Menyusun Use Case, Activity Diagram, dan ERD untuk 3 aktor utama (Mahasiswa, Dosen, Admin Prodi), lalu mengimplementasikannya dengan framework Laravel (Migrations, Eloquent ORM, RBAC Middleware, REST API) dan MySQL.",
+      role: "System Analyst & Full-Stack Laravel Developer",
     },
     checklist: [
       { label: "Identifikasi aktor, kebutuhan fungsional, & Use Case Diagram", done: true },
       { label: "Pemodelan Activity Diagram, Sequence Diagram, & ERD", done: true },
-      { label: "Desain sistem komponen & prototype interaktif di Figma", done: false },
-      { label: "Implementasi backend PHP/MySQL & alur upload revisi", done: false },
-      { label: "Uji coba alur multi-role (Mahasiswa/Dosen) & dokumentasi", done: false },
+      { label: "Setup project Laravel, Migrations, Seeder & Multi-Role Auth (Mahasiswa/Dosen/Admin)", done: false },
+      { label: "Implementasi modul jadwal bimbingan, upload revisi per bab & REST API", done: false },
+      { label: "Testing alur end-to-end, export logbook PDF, & deploy produksi", done: false },
     ],
   },
   {

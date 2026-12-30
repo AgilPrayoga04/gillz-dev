@@ -21,6 +21,8 @@ export const ICONS = {
 
   mail: `<rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="m4 6.5 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>`,
 
+  whatsapp: `<path d="M12 3a9 9 0 0 0-7.79 13.5L3 21l4.64-1.22A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M9.4 9.2c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.5-.1.7l-.5.6c-.1.1-.1.3 0 .5.4.8 1.2 1.5 2 1.9.2.1.4.1.5 0l.7-.6c.2-.2.5-.2.7-.1l1.5.7c.3.1.4.3.4.5v.5c0 .4-.3.8-.7 1-.6.3-1.4.3-2.3 0a8.5 8.5 0 0 1-4.5-4.3c-.4-.9-.4-1.7-.1-2.4Z" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>`,
+
   download: `<path d="M12 4v11m0 0-4-4m4 4 4-4M4.5 18.5h15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`,
 
   graduation: `<path d="M12 4 2.5 9 12 14l9.5-5L12 4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 11v5.2c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8V11M21.5 9v5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>`,
@@ -103,6 +105,7 @@ export function getTechIconName(label = "") {
 
 export function getSocialIconName(id = "") {
   const k = id.toLowerCase();
+  if (k.includes("whatsapp") || k === "wa") return "whatsapp";
   if (k.includes("mail") || k.includes("email")) return "mail";
   if (k.includes("linkedin")) return "linkedin";
   if (k.includes("github")) return "github";

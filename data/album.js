@@ -79,6 +79,6 @@ export const ALBUM_ITEMS = [
     date: "2026",
     image: "./assets/album/frame-06.svg",
     caption:
-      "Jeda sejenak di luar layar untuk mencari inspirasi visual baru. Slot ini siap diganti dengan foto favorit kamu.",
+      "Jeda sejenak di luar layar untuk merapikan ide produk, sketsa alur sistem, dan eksplorasi visual baru di Palembang.",
   },
 ];

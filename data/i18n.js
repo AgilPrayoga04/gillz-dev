@@ -17,7 +17,7 @@ export const I18N = {
     navContact: "Contact",
 
     heroDesc:
-      "Mahasiswa Sistem Informasi, <strong>System Analyst</strong> (DFD, ERD, UML), dan <strong>Web Developer</strong> (PHP, MySQL, JS) yang merancang alur sistem terstruktur lalu mengeksekusinya jadi web ringan dan siap pakai.",
+      "Mahasiswa Sistem Informasi (IPK 3.89), <strong>System Analyst</strong> (DFD, ERD, UML), dan <strong>Software &amp; Web Developer</strong> (PHP, JavaScript, Java, Python, MySQL, Linux VPS) yang merancang alur sistem terstruktur lalu mengeksekusinya sampai siap pakai.",
     heroCtaPrimary: "Lihat Proyek",
     heroCtaSecondary: "Album 3D",
     heroEcoLabel: "EKOSISTEM",
@@ -26,7 +26,12 @@ export const I18N = {
     aboutTitle: `Berpikir sebagai <em class="serif-accent">System Analyst</em>, mengeksekusi sebagai <em class="serif-accent">Builder</em>.`,
     aboutCvBtn: "Download CV (PDF)",
     aboutCvSoon: "Slot CV siap dipakai: letakkan file CV-Agil-Prayoga.pdf di folder assets/",
-    aboutBadge: "SEMESTER 5 · UIGM",
+    aboutBadge: "SEMESTER 5 · IPK 3.89 · UIGM",
+
+    journeyEyebrow: "REKAM JEJAK & PENGALAMAN",
+    journeyTitle: `Perjalanan dari <em class="serif-accent">kelas</em> ke <em class="serif-accent">produksi</em>.`,
+    journeyLead:
+      "Ringkasan kronologis perjalanan akademik, kepemimpinan organisasi HIMSI, proyek sistem produksi, dan target pengembangan berikutnya.",
 
     pipelineEyebrow: "MODELED IN SYSTEMS, BUILT IN CODE",
     pipelineTitle: `Alur kerja dari <em class="serif-accent">analisis</em> ke <em class="serif-accent">eksekusi</em>.`,
@@ -43,7 +48,7 @@ export const I18N = {
     albumTitle: `Album Foto &amp; <em class="serif-accent">Momen Proses</em>`,
     albumLead: `Kumpulan potongan visual di balik layar, mulai dari sketsa sistem, proyek lapangan, hingga eksperimen <code>@solvatechno</code>. Geser spiral 3D di bawah atau klik foto untuk membuka Lightbox.`,
     albumFullBtn: "Lihat Foto Penuh",
-    albumHint: `↔ Drag / geser untuk memutar album 3D · Ganti foto di <code>assets/album/</code> &amp; <code>data/album.js</code>`,
+    albumHint: `↔ Drag / geser untuk memutar album 3D · Klik foto untuk membuka Lightbox`,
 
     ecoEyebrow: "EKOSISTEM DIGITAL",
     ecoTitle: `Satu perjalanan belajar, <em class="serif-accent">tiga ruang</em> yang saling terhubung.`,
@@ -67,7 +72,7 @@ export const I18N = {
     navContact: "Contact",
 
     heroDesc:
-      "Information Systems student, <strong>System Analyst</strong> (DFD, ERD, UML), and <strong>Web Developer</strong> (PHP, MySQL, JS) modeling structured workflows and shipping fast, practical web applications.",
+      "Information Systems undergraduate (GPA 3.89), <strong>System Analyst</strong> (DFD, ERD, UML), and <strong>Software &amp; Web Developer</strong> (PHP, JavaScript, Java, Python, MySQL, Linux VPS) turning structured workflows into production-ready applications.",
     heroCtaPrimary: "View Projects",
     heroCtaSecondary: "3D Album",
     heroEcoLabel: "ECOSYSTEM",
@@ -76,7 +81,12 @@ export const I18N = {
     aboutTitle: `Thinking like a <em class="serif-accent">System Analyst</em>, shipping like a <em class="serif-accent">Builder</em>.`,
     aboutCvBtn: "Download CV (PDF)",
     aboutCvSoon: "CV slot ready: drop CV-Agil-Prayoga.pdf into assets/ and set cvReady: true",
-    aboutBadge: "SEMESTER 5 · UIGM",
+    aboutBadge: "SEMESTER 5 · GPA 3.89 · UIGM",
+
+    journeyEyebrow: "EXPERIENCE & TIMELINE",
+    journeyTitle: `Journey from <em class="serif-accent">campus</em> to <em class="serif-accent">production</em>.`,
+    journeyLead:
+      "Chronological snapshot of academic milestones, HIMSI student leadership, shipped systems, and upcoming backend roadmap.",
 
     pipelineEyebrow: "MODELED IN SYSTEMS, BUILT IN CODE",
     pipelineTitle: `Workflow from <em class="serif-accent">analysis</em> to <em class="serif-accent">execution</em>.`,
@@ -93,7 +103,7 @@ export const I18N = {
     albumTitle: `Photo Album &amp; <em class="serif-accent">Build Moments</em>`,
     albumLead: `Visual snapshots behind the scenes, from system sketches and field launches to <code>@solvatechno</code> experiments. Drag the 3D spiral below or click any photo to open the Lightbox.`,
     albumFullBtn: "View Full Photo",
-    albumHint: `↔ Drag / swipe to spin the 3D album · Replace photos in <code>assets/album/</code> &amp; <code>data/album.js</code>`,
+    albumHint: `↔ Drag / swipe to spin the 3D album · Click any photo to open Lightbox`,
 
     ecoEyebrow: "DIGITAL ECOSYSTEM",
     ecoTitle: `One learning journey, <em class="serif-accent">three spaces</em> working together.`,

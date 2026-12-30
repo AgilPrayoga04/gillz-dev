@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV ATS | Agil Prayoga - Software &amp; Web Developer</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <style>
+    :root {
+      --ink: #111111;
+      --muted: #333333;
+      --rule: #222222;
+      --rule-light: #d1d5db;
+      --paper: #ffffff;
+      --bg: #0b0f17;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 40px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Calibri", "Segoe UI", Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Screen-only Toolbar */
+    .ats-toolbar {
+      width: min(210mm, 100%);
+      margin: 0 auto 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      font-size: 13px;
+    }
+
+    .ats-toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ats-toolbar a,
+    .ats-toolbar button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 0;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+    }
+
+    .btn-print {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* A4 Single-Column ATS Sheet */
+    .ats-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 10mm 13mm 9mm;
+      background: var(--paper);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      line-height: 1.27;
+    }
+
+    /* Header */
+    .ats-header {
+      text-align: center;
+      padding-bottom: 5px;
+      border-bottom: 1.5px solid var(--rule);
+      margin-bottom: 7px;
+    }
+
+    .ats-name {
+      margin: 0;
+      font-size: 18pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+
+    .ats-role {
+      margin: 2px 0 4px;
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .ats-contacts {
+      margin: 0;
+      font-size: 8.8pt;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .ats-contacts a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    .ats-section {
+      margin-bottom: 7px;
+    }
+
+    .ats-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .ats-heading {
+      margin: 0 0 4px;
+      padding-bottom: 1.5px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 9.6pt;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .ats-summary {
+      margin: 0;
+      font-size: 8.9pt;
+      color: var(--ink);
+      text-align: justify;
+    }
+
+    /* Entry Rows */
+    .ats-entry {
+      margin-bottom: 5.5px;
+    }
+
+    .ats-entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .ats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .ats-title {
+      margin: 0;
+      font-size: 9.4pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .ats-meta {
+      font-size: 8.7pt;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .ats-sub {
+      margin: 0.5px 0 2px;
+      font-size: 8.6pt;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .ats-sub a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .ats-bullets {
+      margin: 1.5px 0 0;
+      padding-left: 15px;
+      font-size: 8.8pt;
+      color: var(--ink);
+    }
+
+    .ats-bullets li {
+      margin-bottom: 1.5px;
+    }
+
+    .ats-bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Skills Plain List (100% ATS Parseable) */
+    .ats-skill-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 8.8pt;
+    }
+
+    .ats-skill-list li {
+      margin-bottom: 2px;
+    }
+
+    .ats-skill-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    @media screen and (max-width: 820px) {
+      .ats-sheet {
+        width: 100%;
+        min-height: auto;
+        padding: 20px 16px;
+      }
+
+      .ats-row {
+        flex-direction: column;
+        gap: 2px;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .ats-toolbar {
+        display: none !important;
+      }
+
+      .ats-sheet {
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        margin: 0;
+        padding: 10mm 13mm 9mm;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ats-toolbar">
+    <div class="ats-toolbar-group">
+      <a href="./" class="btn-ghost">&larr; Kembali ke giilzdev.cv</a>
+      <a href="./cv.html" class="btn-ghost">Lihat Versi Visual (2-Kolom)</a>
+    </div>
+    <button type="button" class="btn-print" onclick="window.print()">Cetak / Save PDF (A4 ATS)</button>
+  </div>
+
+  <main class="ats-sheet">
+    <!-- HEADER -->
+    <header class="ats-header">
+      <h1 class="ats-name">Agil Prayoga</h1>
+      <p class="ats-role">Information Systems Undergraduate | System Analyst | Software &amp; Web Developer</p>
+      <p class="ats-contacts">
+        Palembang, Sumatera Selatan |
+        <a href="tel:+6285609243912">+62 856-0924-3912</a> |
+        <a href="mailto:agilprayoga02@gmail.com">agilprayoga02@gmail.com</a> |
+        <a href="https://giilzdev.cv">giilzdev.cv</a> |
+        <a href="https://www.linkedin.com/in/agil-prayoga/">linkedin.com/in/agil-prayoga</a> |
+        <a href="https://github.com/AgilPrayoga04">github.com/AgilPrayoga04</a>
+      </p>
+    </header>
+
+    <!-- RINGKASAN -->
+    <section class="ats-section">
+      <h2 class="ats-heading">Ringkasan Profil</h2>
+      <p class="ats-summary">
+        Mahasiswa S1 Sistem Informasi Semester 5 di Universitas Indo Global Mandiri Palembang (IPK 3.89 / 4.00) sekaligus Wakil Ketua Himpunan (Wakahim 1) HIMSI UIGM 2026-2027. Memiliki kompetensi kuat di bidang Analisis &amp; Perancangan Sistem (DFD, ERD, UML, normalisasi basis data 3NF) serta pengembangan perangkat lunak lintas stack (PHP/Laravel, JavaScript, Java, Python, MySQL, Linux VPS, dan integrasi Bot Telegram/WhatsApp API). Berpengalaman membangun dan men-deploy sistem operasional nyata untuk bisnis lokal dan UMKM.
+      </p>
+    </section>
+
+    <!-- PENDIDIKAN -->
+    <section class="ats-section">
+      <h2 class="ats-heading">Pendidikan</h2>
+      <div class="ats-entry">
+        <div class="ats-row">
+          <h3 class="ats-title">Universitas Indo Global Mandiri (UIGM) Palembang</h3>
+          <span class="ats-meta">2024 - Sekarang (Semester 5)</span>
+        </div>
+        <p class="ats-sub">S1 Sistem Informasi | IPK: 3.89 / 4.00 (IPS Semester 4: 3.87)</p>
+        <ul class="ats-bullets">
+          <li>Mata kuliah relevan: Database Programming, Administrasi &amp; Optimasi Basis Data, Rekayasa Sistem &amp; Perangkat Lunak, E-Government, Metodologi Penelitian.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROYEK TEKNIS -->
+    <section class="ats-section">
+      <h2 class="ats-heading">Proyek Teknis &amp; Pengembangan Sistem</h2>
+
+      <div class="ats-entry">
+        <div class="ats-row">
+          <h3 class="ats-title">DN360 Palembang - Sistem Informasi Rental Kamera 360° (Live Production)</h3>
+          <span class="ats-meta">2026</span>
+        </div>
+        <p class="ats-sub">System Analyst &amp; Full-Stack Developer | PHP, MySQL InnoDB, PDO, JavaScript, HTML5, CSS3 | dn360palembang.site.je</p>
+        <ul class="ats-bullets">
+          <li>Merancang arsitektur sistem untuk 3 aktor (Pelanggan, Admin, Pemilik) menggunakan DFD Level 0 dan skema 9 entitas MySQL InnoDB ternormalisasi.</li>
+          <li>Membangun mekanisme anti-double-booking real-time berbasis row-level transaction locking (SELECT ... FOR UPDATE), kalkulasi durasi sewa, serta perhitungan denda keterlambatan otomatis.</li>
+          <li>Mengimplementasikan autentikasi RBAC, proteksi CSRF, PDO prepared statements, wizard booking 5 langkah tanpa akun, verifikasi QRIS/COD, pelacakan kode unik, dan Laporan ACC Cetak PDF.</li>
+        </ul>
+      </div>
+
+      <div class="ats-entry">
+        <div class="ats-row">
+          <h3 class="ats-title">SolvaPOS - Sistem Kasir &amp; Inventori UMKM (Web, PWA &amp; Desktop .exe)</h3>
+          <span class="ats-meta">2026</span>
+        </div>
+        <p class="ats-sub">System Analyst &amp; Full-Stack Developer | PHP, MySQL InnoDB, JavaScript, PWA, Electron | github.com/AgilPrayoga04/solvapos</p>
+        <ul class="ats-bullets">
+          <li>Mengembangkan aplikasi kasir dan inventori berbasis 6 tabel MySQL InnoDB dengan pemisahan hak akses RBAC Pemilik vs Kasir serta pemotongan stok atomik anti-minus (SELECT ... FOR UPDATE).</li>
+          <li>Menyediakan pencatatan kartu mutasi stok otomatis, cetak struk thermal 58/80mm, laporan omzet harian dan ekspor CSV, demo interaktif online, Installable PWA, serta installer Windows (.exe).</li>
+        </ul>
+      </div>
+
+      <div class="ats-entry">
+        <div class="ats-row">
+          <h3 class="ats-title">Sistem Informasi Dinas Kehutanan, Basis Data &amp; Integrasi Otomasi Linux VPS</h3>
+          <span class="ats-meta">2025 - 2026</span>
+        </div>
+        <p class="ats-sub">Software Developer | Java (Swing), MySQL, Linux VPS (Azure/GCP), Telegram Bot API, WhatsApp Business API</p>
+        <ul class="ats-bullets">
+          <li>Membangun aplikasi desktop Sistem Informasi Dinas Kehutanan menggunakan Java (NetBeans/Swing) dan MySQL, serta perancangan basis data relasional (Klinik Hewan, prototipe SiDonor).</li>
+          <li>Mengelola hosting Bot Telegram 24/7 di Linux VPS (Azure/GCP) serta integrasi WhatsApp Business API (Kirimdev) untuk mendukung operasional digital usaha JustPickup dan DN360 Palembang.</li>
+        </ul>
+      </div>
+
+      <div class="ats-entry">
+        <div class="ats-row">
+          <h3 class="ats-title">SiBimbingan &amp; KampusSpace (Public Roadmap / In Development)</h3>
+          <span class="ats-meta">2026</span>
+        </div>
+        <p class="ats-sub">System Analyst &amp; Developer | UML, ERD, DFD, PHP, MySQL, Figma | giilzdev.cv</p>
+        <ul class="ats-bullets">
+          <li>Merancang Use Case, Activity Diagram, dan ERD untuk portal tracking bimbingan skripsi (SiBimbingan) serta blueprint reservasi ruang dan aset kampus anti-bentrok (KampusSpace).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PENGALAMAN ORGANISASI -->
+    <section class="ats-section">
+      <h2 class="ats-heading">Pengalaman Organisasi</h2>
+      <div class="ats-entry">
+        <div class="ats-row">
+          <h3 class="ats-title">Himpunan Mahasiswa Sistem Informasi (HIMSI) UIGM Palembang</h3>
+          <span class="ats-meta">2025 - 2027</span>
+        </div>
+        <p class="ats-sub">Wakil Ketua Himpunan (Wakahim 1) 2026-2027 | BPI 2025/2026 | Divisi Media &amp; Komunikasi (Medkom)</p>
+        <ul class="ats-bullets">
+          <li>Mengkoordinasikan perencanaan dan eksekusi program kerja lintas divisi bersama pengurus harian serta menjadi penghubung komunikasi antara mahasiswa, program studi, dan pihak eksternal.</li>
+          <li>Mendukung publikasi digital dan pengelolaan kegiatan akademik maupun pengembangan kompetensi teknologi mahasiswa Sistem Informasi.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- KEAHLIAN TEKNIS -->
+    <section class="ats-section">
+      <h2 class="ats-heading">Keahlian Teknis</h2>
+      <ul class="ats-skill-list">
+        <li><strong>Bahasa &amp; Framework:</strong> PHP (Native &amp; Laravel), JavaScript, Java (Swing), Python (Pandas), HTML5, CSS3.</li>
+        <li><strong>Basis Data &amp; Analisis Sistem:</strong> MySQL (InnoDB, PDO, Row Locking, Transaction), SQL, DFD, ERD, UML, Normalisasi 3NF.</li>
+        <li><strong>Infrastruktur, Keamanan &amp; Integrasi:</strong> Linux VPS (Azure/GCP), Bot Telegram 24/7, WhatsApp Business API, RBAC, CSRF Protection.</li>
+        <li><strong>Tools &amp; Desain:</strong> Git, GitHub, VS Code, NetBeans, XAMPP/phpMyAdmin, Figma, Electron, PWA.</li>
+      </ul>
+    </section>
+
+    <!-- PELATIHAN & SERTIFIKASI -->
+    <section class="ats-section">
+      <h2 class="ats-heading">Pelatihan &amp; Sertifikasi</h2>
+      <ul class="ats-bullets">
+        <li><strong>Digital Talent Scholarship (Komdigi, Mei 2025):</strong> Teknologi Informasi Cloud Computing (ID 2299864850-6946), ElevAIte Dasar-dasar Keamanan AI (ID 2299752990-11636), Etika &amp; Budaya Digital: Ethical Hacker For Dummies (ID 22910030850-692).</li>
+        <li><strong>Dicoding Indonesia &amp; IDCamp:</strong> Pemrograman Web, JavaScript, Front-End Web, Python, Machine Learning, AI Dasar &amp; Prompt Engineering.</li>
+        <li><strong>Google Cloud Arcade Fasilitator:</strong> Pelatihan praktik infrastruktur cloud dan manajemen layanan Google Cloud.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

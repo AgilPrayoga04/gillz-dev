@@ -25,11 +25,11 @@
   <text x="318" y="224" fill="#f0f9ff" font-family="monospace" font-size="13">bookings</text>
   <text x="318" y="248" fill="#94a3b8" font-family="monospace" font-size="11">FK id_unit</text>
   <text x="318" y="268" fill="#86efac" font-family="monospace" font-size="11">slot_valid</text>
-  <rect x="502" y="148" width="212" height="270" rx="18" fill="#0d1524" fill-opacity="0.92" stroke="#ffffff" stroke-opacity="0.16"/>
-  <text x="526" y="192" fill="#7dd3fc" font-family="monospace" font-size="12">PHOTO SLOT // 01</text>
-  <text x="526" y="232" fill="#f0f9ff" font-family="sans-serif" font-size="22" font-weight="700">Workspace</text>
-  <text x="526" y="262" fill="#94a3b8" font-family="sans-serif" font-size="15">Ganti dengan foto</text>
-  <text x="526" y="284" fill="#94a3b8" font-family="sans-serif" font-size="15">asli di assets/album/</text>
-  <circle cx="608" cy="356" r="34" stroke="#38bdf8" stroke-opacity="0.52" stroke-dasharray="4 4"/>
-  <circle cx="608" cy="356" r="12" fill="#38bdf8"/>
+  <rect x="502" y="128" width="212" height="236" rx="18" fill="#0d1524" fill-opacity="0.92" stroke="#ffffff" stroke-opacity="0.16"/>
+  <text x="526" y="172" fill="#7dd3fc" font-family="monospace" font-size="12">BLUEPRINT // 01</text>
+  <text x="526" y="210" fill="#f0f9ff" font-family="sans-serif" font-size="22" font-weight="700">System Spec</text>
+  <text x="526" y="238" fill="#94a3b8" font-family="sans-serif" font-size="14">DFD · ERD · 3NF</text>
+  <text x="526" y="260" fill="#94a3b8" font-family="sans-serif" font-size="14">Schema &amp; Query</text>
+  <circle cx="608" cy="316" r="28" stroke="#38bdf8" stroke-opacity="0.52" stroke-dasharray="4 4"/>
+  <circle cx="608" cy="316" r="10" fill="#38bdf8"/>
 </svg>

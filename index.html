@@ -4,24 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070a10" />
-  <title>gillz.dev | Agil Prayoga · System Analyst & Web Developer</title>
+  <title>giilzdev.cv | Agil Prayoga · System Analyst & Software Developer</title>
   <meta
     name="description"
-    content="Portofolio personal Agil Prayoga (gillz.dev). Mahasiswa Sistem Informasi, System Analyst (DFD, ERD, UML), dan Web Developer (PHP, MySQL, JavaScript). Studi kasus proyek selesai, Public Roadmap, dan Visual Album 3D."
+    content="Portofolio personal Agil Prayoga (giilzdev.cv). Mahasiswa S1 Sistem Informasi UIGM Palembang (IPK 3.89), System Analyst (DFD, ERD, UML), dan Software & Web Developer (PHP, JavaScript, Java, Python, MySQL, Linux VPS)."
   />
-  <meta property="og:title" content="gillz.dev | Agil Prayoga · System Analyst & Web Developer" />
+  <meta property="og:title" content="giilzdev.cv | Agil Prayoga · System Analyst & Software Developer" />
   <meta
     property="og:description"
-    content="Modeled in Systems, Built in Code. Portofolio proyek web selesai, analisis sistem, Public Roadmap, dan Visual Album oleh Agil Prayoga."
+    content="Modeled in Systems, Built in Code. Portofolio proyek sistem produksi, analisis sistem, Public Roadmap, dan Visual Album oleh Agil Prayoga."
   />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gillz04.pages.dev/" />
-  <meta property="og:image" content="https://gillz04.pages.dev/assets/og-image.png?v=2" />
+  <meta property="og:url" content="https://giilzdev.cv/" />
+  <meta property="og:image" content="https://giilzdev.cv/assets/og-image.png?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://gillz04.pages.dev/assets/og-image.png?v=2" />
-  <link rel="canonical" href="https://gillz04.pages.dev/" />
+  <meta name="twitter:image" content="https://giilzdev.cv/assets/og-image.png?v=2" />
+  <link rel="canonical" href="https://giilzdev.cv/" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
 
   <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif (Italic), JetBrains Mono, Silkscreen -->
@@ -35,6 +35,11 @@
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
+  <!-- Top Scroll Progress Indicator (driven by GSAP ScrollTrigger) -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
   <!-- Full-page Animated Atmospheric Wallpaper (Drifting Topographic Streams + Constellation Dots + Grain) -->
   <div class="bg-atmosphere" aria-hidden="true">
     <svg class="bg-topo-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -91,19 +96,19 @@
   <!-- Floating Pill Navigation -->
   <header class="site-header" id="siteHeader">
     <nav class="floating-nav" aria-label="Navigasi Utama">
-      <a href="#home" class="nav-brand" aria-label="gillz.dev Beranda">
+      <a href="#home" class="nav-brand" aria-label="giilzdev.cv Beranda">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-text">gillz<span class="brand-accent">.dev</span></span>
+        <span class="brand-text">giilzdev<span class="brand-accent">.cv</span></span>
       </a>
 
       <ul class="nav-links" id="desktopNavLinks">
-        <li><a href="#home" class="nav-link is-active" data-nav="home" data-i18n="navHome">Home</a></li>
-        <li><a href="#about" class="nav-link" data-nav="about" data-i18n="navAbout">About</a></li>
-        <li><a href="#pipeline" class="nav-link" data-nav="pipeline" data-i18n="navPipeline">Pipeline</a></li>
-        <li><a href="#projects" class="nav-link" data-nav="projects" data-i18n="navProjects">Projects</a></li>
-        <li><a href="#roadmap" class="nav-link" data-nav="roadmap" data-i18n="navRoadmap">Roadmap</a></li>
-        <li><a href="#album" class="nav-link" data-nav="album" data-i18n="navAlbum">Album</a></li>
-        <li><a href="#contact" class="nav-link" data-nav="contact" data-i18n="navContact">Contact</a></li>
+        <li><a href="#home" class="nav-link is-active" data-nav="home"><span class="nav-idx" aria-hidden="true">01</span><span data-i18n="navHome">Home</span></a></li>
+        <li><a href="#about" class="nav-link" data-nav="about"><span class="nav-idx" aria-hidden="true">02</span><span data-i18n="navAbout">About</span></a></li>
+        <li><a href="#pipeline" class="nav-link" data-nav="pipeline"><span class="nav-idx" aria-hidden="true">03</span><span data-i18n="navPipeline">Pipeline</span></a></li>
+        <li><a href="#projects" class="nav-link" data-nav="projects"><span class="nav-idx" aria-hidden="true">04</span><span data-i18n="navProjects">Projects</span></a></li>
+        <li><a href="#roadmap" class="nav-link" data-nav="roadmap"><span class="nav-idx" aria-hidden="true">05</span><span data-i18n="navRoadmap">Roadmap</span></a></li>
+        <li><a href="#album" class="nav-link" data-nav="album"><span class="nav-idx" aria-hidden="true">06</span><span data-i18n="navAlbum">Album</span></a></li>
+        <li><a href="#contact" class="nav-link" data-nav="contact"><span class="nav-idx" aria-hidden="true">07</span><span data-i18n="navContact">Contact</span></a></li>
       </ul>
 
       <div class="nav-right-controls">
@@ -132,7 +137,7 @@
   <div class="mobile-drawer-backdrop" id="mobileDrawer" aria-hidden="true">
     <div class="mobile-drawer-card" role="dialog" aria-modal="true" aria-label="Menu Navigasi">
       <div class="mobile-drawer-top">
-        <span class="drawer-brand">gillz.dev <span class="mono-muted">/ nav</span></span>
+        <span class="drawer-brand">giilzdev.cv <span class="mono-muted">/ nav</span></span>
         <button type="button" class="drawer-close-pill" id="mobileCloseBtn" aria-label="Tutup menu">
           close <span aria-hidden="true">×</span>
         </button>
@@ -190,7 +195,7 @@
     <section class="hero section" id="home">
       <div class="container">
         <div class="hero-dossier-bar reveal">
-          <span class="dossier-code">DOSSIER // GILLZ.DEV</span>
+          <span class="dossier-code">DOSSIER // GIILZDEV.CV</span>
           <span class="retro-sticker">SYS.ANALYST × WEB DEV</span>
           <span class="dossier-loc">
             <span class="status-dot" aria-hidden="true"></span>
@@ -207,8 +212,8 @@
             </h1>
 
             <p class="hero-description reveal" style="--delay: 130ms;" data-i18n-html="heroDesc">
-              Mahasiswa Sistem Informasi, <strong>System Analyst</strong> (DFD, ERD, UML), dan
-              <strong>Web Developer</strong> (PHP, MySQL, JS) yang merancang alur sistem terstruktur lalu mengeksekusinya jadi web ringan dan siap pakai.
+              Mahasiswa Sistem Informasi (IPK 3.89), <strong>System Analyst</strong> (DFD, ERD, UML), dan
+              <strong>Software &amp; Web Developer</strong> (PHP, JavaScript, Java, Python, MySQL, Linux VPS) yang merancang alur sistem terstruktur lalu mengeksekusinya sampai siap pakai.
             </p>
 
             <div class="hero-actions reveal" style="--delay: 190ms;">
@@ -272,7 +277,11 @@
           </div>
 
           <!-- Interactive 3D Isometric Silicon Chipset Sculpture (GILLZ-SI // System Processor) -->
-          <div class="hero-iso-wrap reveal" style="--delay: 140ms;">
+          <div class="hero-iso-wrap blueprint-panel reveal" style="--delay: 140ms;">
+            <div class="iso-panel-head">
+              <span class="iso-panel-code"><span class="live-tiny-dot" aria-hidden="true"></span>SYS.ARCH // GILLZ-SI</span>
+              <span class="mono-muted">4-CORE INTERACTIVE</span>
+            </div>
             <div class="iso-stage" id="isoStage">
               <svg
                 class="iso-svg"
@@ -493,7 +502,7 @@
               <div class="about-edu-head">
                 <img class="about-avatar" src="./assets/avatar-github.jpg" alt="Avatar GitHub gillz.dev" loading="lazy" />
                 <div>
-                  <span class="retro-sticker" data-i18n="aboutBadge">SEMESTER 5 · UIGM</span>
+                  <span class="retro-sticker" data-i18n="aboutBadge">SEMESTER 5 · IPK 3.89 · UIGM</span>
                   <p class="about-edu-campus">Universitas Indo Global Mandiri Palembang</p>
                   <p class="about-edu-major">S1 Sistem Informasi · 2024 - Sekarang</p>
                 </div>
@@ -532,6 +541,37 @@
               <!-- Populated from ABOUT_PROFILE.certifications in data/projects.js -->
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 1.8: EXPERIENCE & JOURNEY TIMELINE (Scroll-Progress Rail)
+         ==================================================================== -->
+    <section class="journey section" id="journey">
+      <div class="container">
+        <div class="journey-header reveal">
+          <span class="section-eyebrow">
+            <svg class="sparkle-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" />
+            </svg>
+            <span data-i18n="journeyEyebrow">REKAM JEJAK &amp; PENGALAMAN</span>
+          </span>
+          <h2 class="section-title" data-i18n-html="journeyTitle">
+            Perjalanan dari <em class="serif-accent">kelas</em> ke <em class="serif-accent">produksi</em>.
+          </h2>
+          <p class="section-lead" data-i18n="journeyLead">
+            Ringkasan kronologis perjalanan akademik, kepemimpinan organisasi HIMSI, proyek sistem produksi, dan target pengembangan berikutnya.
+          </p>
+        </div>
+
+        <div class="journey-track-wrap reveal" id="journeyTrackWrap">
+          <div class="journey-rail-base" aria-hidden="true">
+            <div class="journey-rail-fill" id="journeyRailFill"></div>
+          </div>
+          <ol class="journey-list" id="journeyList">
+            <!-- Populated from JOURNEY_TIMELINE in data/projects.js -->
+          </ol>
         </div>
       </div>
     </section>
@@ -744,7 +784,7 @@
 
           <div class="spiral-footer-bar">
             <div class="spiral-dots" id="spiralDots" role="tablist" aria-label="Pilih foto di spiral"></div>
-            <span class="spiral-hint" data-i18n-html="albumHint">↔ Drag / geser untuk memutar album 3D · Ganti foto di <code>assets/album/</code> &amp; <code>data/album.js</code></span>
+            <span class="spiral-hint" data-i18n-html="albumHint">↔ Drag / geser untuk memutar album 3D · Klik foto untuk membuka Lightbox</span>
           </div>
         </div>
 
@@ -819,7 +859,7 @@
           <div class="contact-right">
             <div class="directory-head">
               <span class="toolkit-label" style="margin:0;" data-i18n="dirLabel">EKOSISTEM &amp; TAUTAN</span>
-              <span class="mono-muted">gillz.dev / links</span>
+              <span class="mono-muted">giilzdev.cv / links</span>
             </div>
             <div class="contact-directory" id="contactDirectory"></div>
           </div>
@@ -832,7 +872,7 @@
     <div class="container footer-inner">
       <div class="footer-left">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span>© <span id="footerYear">2026</span> Agil Prayoga · <strong>gillz.dev</strong></span>
+        <span>© <span id="footerYear">2026</span> Agil Prayoga · <strong>giilzdev.cv</strong></span>
       </div>
       <div class="footer-right">
         <span>Modeled in Systems, Built in Code</span>
@@ -911,6 +951,10 @@
     <span id="copyToastText">Tautan berhasil disalin</span>
   </div>
 
+  <!-- Smooth Scroll (Lenis) + Scroll Choreography (GSAP + ScrollTrigger) -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
   <script type="module" src="./js/main.js"></script>
 </body>
 </html>
