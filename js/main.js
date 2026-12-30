@@ -9,7 +9,7 @@ import {
   COMPLETED_PROJECTS,
   ROADMAP_PROJECTS,
   COLLAB_SLOT,
-} from "../data/projects.js?v=20261231";
+} from "../data/projects.js?v=20261231b";
 import { ALBUM_ITEMS } from "../data/album.js?v=20261231";
 import { I18N } from "../data/i18n.js?v=20261231";
 import { iconSvg, getTechIconName, getSocialIconName } from "./icons.js?v=20261231";

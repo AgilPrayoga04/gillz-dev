@@ -453,8 +453,8 @@ export const COMPLETED_PROJECTS = [
     title: "SiBimbingan: Portal Skripsi & Logbook",
     subtitle: "Sistem Tracking Bimbingan Skripsi 3-Role + REST API v1 Berbasis Laravel 11",
     year: "2026",
-    status: "Shipped · Laravel 11",
-    sticker: "LARAVEL 11 · API",
+    status: "Live Production · Laravel 11",
+    sticker: "LIVE · LARAVEL 11",
     accent: "cyan",
     summary:
       "Portal akademik modernisasi bimbingan skripsi berbasis Laravel 11 dan 6 entitas relasional (3NF) dengan RBAC 3 aktor (Mahasiswa, Dosen Pembimbing, Admin Prodi), grafik progres 3-ring SVG, cetak Kartu Kendali A4 PDF, serta REST API Bearer Token & Playground interaktif.",
@@ -465,18 +465,19 @@ export const COMPLETED_PROJECTS = [
       "REST API /api/v1 dengan autentikasi Bearer Token (SHA-256), halaman Playground /api-docs interaktif, dan Postman collection siap uji",
     ],
     links: {
+      live: "https://sibimbingan.giilzdev.cv",
       github: "https://github.com/AgilPrayoga04/sibimbingan",
     },
     screenshots: [
       {
         label: "Dashboard Mahasiswa",
-        urlPath: "sibimbingan · /dashboard",
+        urlPath: "sibimbingan.giilzdev.cv/dashboard",
         src: "./assets/projects/sibimbingan-dashboard.png",
         alt: "Antarmuka dashboard Mahasiswa SiBimbingan dengan sidebar meluncur, kartu progres 43%, dan grafik cincin 3-ring SVG",
       },
       {
         label: "REST API Playground",
-        urlPath: "sibimbingan · /api-docs",
+        urlPath: "sibimbingan.giilzdev.cv/api-docs",
         src: "./assets/projects/sibimbingan-api.png",
         alt: "Halaman REST API Playground /api-docs SiBimbingan dengan live JSON response console dan Bearer Token",
       },
